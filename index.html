@@ -276,7 +276,15 @@
     }
     .btn.primary:hover{ filter: brightness(1.05); }
 
-    header.hero{ padding: 62px 0 34px 0; position:relative; isolation:isolate; overflow:hidden; }
+    header.hero{
+      padding: 62px 0 34px 0;
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      background:
+        linear-gradient(90deg, rgba(248,251,255,.96) 0%, rgba(248,251,255,.9) 48%, rgba(248,251,255,.72) 100%),
+        url("/assets/photos/nyc-midtown-dusk.jpg") center 48% / cover no-repeat;
+    }
     header.hero::before{
       content:"";
       position:absolute;
@@ -326,8 +334,14 @@
       box-shadow: var(--shadow);
     }
     .heroCard h3{ margin: 0 0 10px; font-size: 14px; color: var(--muted); letter-spacing: .3px; text-transform: uppercase; }
-    .heroArtwork{ margin: 0 0 14px; }
-    .heroArtwork img{ display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:16px; box-shadow:0 14px 36px rgba(0,0,0,.24); }
+    .heroArtwork{
+      height: 220px;
+      margin: 0 0 14px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background: url("/assets/photos/nyc-rooftop-blue-hour.jpg") center 44% / cover no-repeat;
+      box-shadow:0 14px 36px rgba(0,0,0,.18);
+    }
     .metric{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .pill{
       padding: 12px;
@@ -360,6 +374,25 @@
     }
 
     section{ padding: 54px 0; }
+    .photo-section{ position:relative; isolation:isolate; }
+    .photo-section::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background-position:center;
+      background-size:cover;
+    }
+    .photo-section--twilight::before{
+      background-image:linear-gradient(rgba(248,251,255,.9), rgba(248,251,255,.9)), url("/assets/photos/nyc-twilight-reflections.jpg");
+    }
+    .photo-section--sunset::before{
+      background-image:linear-gradient(rgba(248,251,255,.9), rgba(248,251,255,.9)), url("/assets/photos/nyc-sunset-skyscrapers.jpg");
+    }
+    .photo-section--skyline::before{
+      background-image:linear-gradient(rgba(248,251,255,.9), rgba(248,251,255,.9)), url("/assets/photos/nyc-sunset-skyline.jpg");
+    }
     .sectionHead{ display:flex; align-items:flex-end; justify-content:space-between; gap: 18px; margin-bottom: 18px; }
     .sectionHead h2{ margin: 0; font-family:Georgia, "Times New Roman", serif; font-size: 30px; letter-spacing: -0.3px; }
     .sectionHead p{ margin: 0; color: var(--muted); max-width: 66ch; }
@@ -563,6 +596,7 @@
       .cta{ gap:8px; }
       .btn{ padding: 11px 13px; }
       .heroActions{ display:grid; grid-template-columns: 1fr; }
+      .heroArtwork{ height: 180px; }
       .heroActions .btn{ width:100%; }
       .trustRow{ padding: 12px; }
       .badges{ justify-content:flex-start; }
@@ -635,9 +669,7 @@
 
         <aside class="heroCard" aria-label="Value highlights">
           <h3>How we can help</h3>
-          <figure class="heroArtwork">
-            <img src="/assets/nyc-skyline.svg" alt="Illustration of the New York City skyline above the Hudson River">
-          </figure>
+          <figure class="heroArtwork" role="img" aria-label="New York City skyline at blue hour viewed from a rooftop"></figure>
           <div class="metric">
             <div class="pill"><b>Cloud foundations</b><span>Architecture, landing zones & migration</span></div>
             <div class="pill"><b>Security</b><span>Assessments, DevSecOps & readiness</span></div>
@@ -773,7 +805,7 @@
     </div>
   </section>
 
-  <section id="case-studies">
+  <section id="case-studies" class="photo-section photo-section--twilight">
     <div class="container">
       <div class="sectionHead">
         <div>
@@ -821,7 +853,7 @@
     </div>
   </section>
 
-  <section id="industries">
+  <section id="industries" class="photo-section photo-section--sunset">
     <div class="container">
       <div class="sectionHead">
         <div>
@@ -846,8 +878,8 @@
     <div class="container">
       <div class="sectionHead">
         <div>
-          <h2>Cloud engineering insights</h2>
-          <p>Practical starting points for planning secure, reliable, and cost-aware cloud platforms.</p>
+          <h2>Insights & practical guides</h2>
+          <p>Practical starting points for cloud migration, security, reliability, cost management, and digital growth.</p>
         </div>
       </div>
       <div class="grid">
@@ -864,10 +896,11 @@
           <p>How to investigate cloud spend, prioritize optimization, and build ongoing cost ownership.</p>
         </div>
       </div>
+      <div class="heroActions"><a class="btn" href="/insights/">Browse all insights</a></div>
     </div>
   </section>
 
-  <section id="engagement-model">
+  <section id="engagement-model" class="photo-section photo-section--skyline">
     <div class="container">
       <div class="sectionHead">
         <div>

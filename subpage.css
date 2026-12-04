@@ -61,6 +61,7 @@ article { max-width: 960px; margin-inline: auto; padding-top: 32px; }
 article > header { margin-bottom: 22px; }
 .article-hero {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr);
   grid-template-rows: auto auto 1fr;
@@ -77,6 +78,26 @@ article > header { margin-bottom: 22px; }
     linear-gradient(145deg, #fff, #f7faff);
   background-size: auto, 32px 32px, 32px 32px, auto;
   box-shadow: var(--page-shadow);
+}
+.article-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.91) 48%, rgba(255,255,255,.78) 100%),
+    url("/assets/photos/nyc-rainy-evening.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+.article-hero.insights-index-hero::before {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.78) 52%, rgba(255,255,255,.62) 100%),
+    url("/assets/photos/nyc-rooftop-blue-hour.jpg") center 42% / cover no-repeat;
+}
+article > section.insights-index-list:not(.pricing-card) {
+  background:
+    linear-gradient(rgba(248,251,255,.84), rgba(248,251,255,.84)),
+    url("/assets/photos/nyc-twilight-reflections.jpg") center / cover no-repeat;
 }
 .article-hero > .eyebrow { grid-column: 1; grid-row: 1; justify-self: start; }
 .article-hero h1 { grid-column: 1; grid-row: 2; }
@@ -104,6 +125,13 @@ li + li { margin-top: 8px; }
 .cta-row a:not(.button) { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 14px; border: 1px solid var(--page-border); border-radius: 12px; background: #fff; color: var(--page-text); font-weight: 700; text-decoration: none; transition: .15s ease; }
 .cta-row a:not(.button):hover { background: #f3f7fc; transform: translateY(-1px); }
 .related-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.insight-card { min-width: 0; padding: 18px; border: 1px solid var(--page-border); border-radius: var(--page-radius); background: #fff; box-shadow: var(--page-shadow); }
+.insight-card h3 { margin: 0 0 8px; font-size: 1rem; }
+.insight-card h3 a { color: var(--page-text); text-decoration-color: rgba(19,45,77,.25); text-underline-offset: 3px; }
+.insight-card h3 a:hover { color: var(--page-blue); text-decoration-color: currentColor; }
+.insight-card p { margin: 0; }
+.insight-card .eyebrow { margin-bottom: 12px; }
 .site-footer { padding: 28px 0 44px; border-top: 1px solid var(--page-border); color: var(--page-muted); font-size: 14px; }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--page-muted); text-decoration: underline; text-decoration-color: rgba(19,45,77,.25); text-underline-offset: 3px; }

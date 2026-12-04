@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disaster Recovery Planning Checklist | NYCConsult</title>
+  <meta name="description" content="Plan cloud disaster recovery with service priorities, business-approved RTO and RPO objectives, dependency mapping, protected backups, recovery options, and tested runbooks.">
+  <link rel="canonical" href="https://nycconsult.com/insights/disaster-recovery-planning.html">
+  <link rel="stylesheet" href="/subpage.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="/analytics-events.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Disaster Recovery Planning Checklist",
+    "description": "A practical guide to recovery priorities, RTO and RPO objectives, dependencies, backups, recovery options, and exercises.",
+    "mainEntityOfPage": "https://nycconsult.com/insights/disaster-recovery-planning.html",
+    "author": {"@type": "Organization", "name": "NYCConsult"},
+    "publisher": {"@id": "https://nycconsult.com/#organization"}
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header"><div class="page-container site-nav"><a class="site-brand" href="/"><span class="brand-mark" aria-hidden="true">NY</span><span>NYCConsult</span></a><nav class="site-links" aria-label="Primary navigation"><a href="/#services">Services</a><a href="/insights/">Insights</a><a href="/#faq">FAQ</a><a href="/privacy.html">Privacy</a><a class="button" href="/#contact">Contact</a></nav></div></header>
+  <main class="page-container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/">Insights</a> / Disaster recovery planning</nav>
+    <article>
+      <header class="article-hero">
+        <p class="eyebrow">Resilience · Planning checklist</p>
+        <h1>Build a disaster recovery plan you can validate</h1>
+        <p class="lede">A recovery plan should reflect business priorities, technical dependencies, and the people who operate the service. Start with agreed objectives and prove that the documented steps work for representative scenarios.</p>
+        <figure class="article-art"><img src="/assets/resilience-plan.svg" alt="Resilience diagram showing primary and recovery environments, failover, replication, and recovery objectives"></figure>
+      </header>
+      <section>
+        <h2>1. Prioritize services and map dependencies</h2>
+        <p>Identify critical business services, owners, data stores, identity providers, networks, vendors, and shared platform components. Recovery plans should account for dependencies that may fail together, not just individual compute resources.</p>
+      </section>
+      <section>
+        <h2>2. Set business-approved recovery objectives</h2>
+        <p>Agree on recovery time objectives (RTO) and recovery point objectives (RPO) for each service with the people responsible for business impact and operations. These targets should guide design and testing; they should not be assumed from a cloud provider feature.</p>
+      </section>
+      <section>
+        <h2>3. Protect and restore backups</h2>
+        <ul>
+          <li>Document what is backed up, how often, and who monitors completion.</li>
+          <li>Restrict backup administration and consider isolation from routine production access.</li>
+          <li>Set retention and restore priorities for data and configuration.</li>
+          <li>Test restoration and record evidence, duration, and unresolved issues.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>4. Choose recovery patterns deliberately</h2>
+        <p>Compare restore-from-backup, warm standby, and other recovery options against the agreed objectives, dependencies, staffing, and ongoing cost. More redundancy can add operational complexity, so select a design that teams can maintain.</p>
+      </section>
+      <section class="content-card">
+        <h2>5. Exercise, learn, and update</h2>
+        <p>Use tabletop discussions and appropriately scoped technical tests to validate contacts, runbooks, access, decision points, and failback steps. Record owners for gaps and repeat exercises after material architecture or organizational changes.</p>
+      </section>
+      <div class="cta-row"><a class="button" href="/services/high-availability-disaster-recovery.html">HA/DR consulting</a><a href="/insights/cloud-migration-readiness.html">Cloud migration checklist</a><a href="/insights/">All insights</a></div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="page-container"><p>NYCConsult · <a href="/">Home</a> · <a href="mailto:info@nycconsult.com">info@nycconsult.com</a> · <a href="/privacy.html">Privacy</a></p></div></footer>
+</body>
+</html>
