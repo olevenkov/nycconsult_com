@@ -66,7 +66,7 @@
   heading.id = "consent-title";
   heading.textContent = "Your privacy choices";
   const message = document.createElement("p");
-  message.textContent = "Optional Google Analytics helps us understand site visits. Analytics stays off unless you accept; the site and contact form work either way.";
+  message.textContent = "Optional Google Analytics helps us understand site visits. Analytics stays off unless you accept; the site works either way.";
   const privacyLink = document.createElement("a");
   privacyLink.href = "/privacy.html";
   privacyLink.textContent = "Read the privacy notice";

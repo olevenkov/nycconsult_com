@@ -196,3 +196,5 @@ li + li { margin-top: 8px; }
   article > section:not(.pricing-card), .content-card, .pricing-card { padding: 16px; }
   .cta-row { gap: 10px; }
 }
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tag-list li { margin: 0; padding: 6px 12px; border: 1px solid var(--page-border); border-radius: 999px; background: #f4f8fc; color: var(--page-text); font-size: .88rem; font-weight: 600; }

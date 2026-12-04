@@ -379,6 +379,8 @@
       color: var(--muted);
       font-size: 12px;
     }
+    a.badge{ text-decoration: none; transition: border-color .15s ease, color .15s ease; }
+    a.badge:hover{ color: var(--text); border-color: rgba(37,99,235,0.35); }
 
     section{ padding: 54px 0; }
     .photo-section{ position:relative; isolation:isolate; }
@@ -508,7 +510,7 @@
     summary::-webkit-details-marker{ display:none; }
     details p{ margin: 10px 0 0; color: var(--muted); }
 
-    .contact{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    .contact{ display:grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     .form{ display:grid; gap: 10px; }
     input, textarea{
       width: 100%;
@@ -696,16 +698,16 @@
       <div class="trustRow">
         <div class="left">Cloud platform expertise</div>
         <div class="badges" aria-label="Capabilities badges">
-          <span class="badge provider">AWS</span>
-          <span class="badge provider">Microsoft Azure</span>
-          <span class="badge provider">Google Cloud</span>
-          <span class="badge">Terraform IaC</span>
-          <span class="badge">Kubernetes (EKS/AKS/GKE)</span>
-          <span class="badge">CI/CD & GitOps</span>
-          <span class="badge">Zero Trust</span>
-          <span class="badge">SOC 2 • PCI • HIPAA • ISO • OCC</span>
-          <span class="badge">SRE & Observability</span>
-          <span class="badge">High Availability & DR</span>
+          <a class="badge provider" href="/services/cloud-consulting.html">AWS</a>
+          <a class="badge provider" href="/services/cloud-consulting.html">Microsoft Azure</a>
+          <a class="badge provider" href="/services/cloud-consulting.html">Google Cloud</a>
+          <a class="badge" href="/experience/cloud-architecture-secure-cicd.html">Terraform IaC</a>
+          <a class="badge" href="/services/kubernetes-consulting.html">Kubernetes (EKS/AKS/GKE)</a>
+          <a class="badge" href="/experience/cloud-architecture-secure-cicd.html">CI/CD & GitOps</a>
+          <a class="badge" href="/services/security.html">Zero Trust</a>
+          <a class="badge" href="/experience/devsecops-compliance-audit-readiness.html">SOC 2 • PCI • HIPAA • ISO • OCC</a>
+          <a class="badge" href="/experience/kubernetes-observability-sre.html">SRE & Observability</a>
+          <a class="badge" href="/services/high-availability-disaster-recovery.html">High Availability & DR</a>
         </div>
       </div>
     </div>
@@ -782,7 +784,7 @@
           <span class="service-group-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="m3 10 2-6h14l2 6M8 10v2m4-2v2m5-2v2M8 20v-6h8v6"/></svg>
           </span>
-          <div><h3>Small-business digital commerce</h3>
+          <div><h3><a href="/services/small-business.html">Small-business digital commerce</a></h3>
           <p>Launch a customer-friendly website or store, connect inventory, and protect advertising accounts.</p></div>
         </div>
         <div class="card service-card service-feature">
@@ -790,6 +792,13 @@
           <p>Connect your customer experience, store operations, and digital-ad account security within a clearly agreed scope.</p>
           <ul><li>Website and online-store design and build</li><li>Inventory integration and Google Ads / Meta Ads security reviews</li></ul>
         </div>
+      </div>
+      <div class="heroActions">
+        <a class="btn" href="/services/cloud-foundations.html">Cloud foundations</a>
+        <a class="btn" href="/services/security.html">Security</a>
+        <a class="btn" href="/services/resilience.html">Resilience</a>
+        <a class="btn" href="/services/cost-and-growth.html">Cost &amp; growth</a>
+        <a class="btn" href="/services/small-business.html">Small business</a>
       </div>
     </div>
   </section>
@@ -804,11 +813,12 @@
       </div>
 
       <div class="steps">
-        <div class="step"><div class="num">1</div><div><h4>Understand the need</h4><p>Review goals, current systems, risks, and delivery constraints before choosing a solution.</p></div></div>
-        <div class="step"><div class="num">2</div><div><h4>Design with guardrails</h4><p>Reference architecture + standards: identity, network, encryption, logging, and policy.</p></div></div>
-        <div class="step"><div class="num">3</div><div><h4>Deliver in milestones</h4><p>Implement the agreed architecture, assessment, migration, or engineering scope in reviewable steps.</p></div></div>
-        <div class="step"><div class="num">4</div><div><h4>Prepare for operations</h4><p>Document ownership, runbooks, recovery expectations, and the next improvements for your team.</p></div></div>
+        <div class="step"><div class="num">1</div><div><h4><a href="/approach/understand-the-need.html">Understand the need</a></h4><p>Review goals, current systems, risks, and delivery constraints before choosing a solution.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h4><a href="/approach/design-with-guardrails.html">Design with guardrails</a></h4><p>Reference architecture + standards: identity, network, encryption, logging, and policy.</p></div></div>
+        <div class="step"><div class="num">3</div><div><h4><a href="/approach/deliver-in-milestones.html">Deliver in milestones</a></h4><p>Implement the agreed architecture, assessment, migration, or engineering scope in reviewable steps.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h4><a href="/approach/prepare-for-operations.html">Prepare for operations</a></h4><p>Document ownership, runbooks, recovery expectations, and the next improvements for your team.</p></div></div>
       </div>
+      <div class="heroActions"><a class="btn" href="/approach/index.html">See our full approach</a></div>
     </div>
   </section>
 
@@ -823,40 +833,41 @@
 
       <div class="cases">
         <div class="card">
-          <h3>Cloud Architecture, Landing Zones & Secure CI/CD</h3>
+          <h3><a href="/experience/cloud-architecture-secure-cicd.html">Cloud Architecture, Landing Zones & Secure CI/CD</a></h3>
           <p>Designed secure landing zones and policy-enforced cloud foundations using Terraform, Vault, AWS SCPs, IAM, KMS, and GitOps-based delivery workflows across AWS and Azure environments.</p>
           <div class="tagRow"><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">AWS/Azure</span><span class="tag">GitOps</span></div>
           <div class="result"><strong>Specialists:</strong> AWS, Azure, GCP, Terraform, IAM, Vault, GitOps, CI/CD, cloud governance, and secure delivery pipelines.</div>
         </div>
 
         <div class="card">
-          <h3>Kubernetes, Observability & Site Reliability Engineering</h3>
+          <h3><a href="/experience/kubernetes-observability-sre.html">Kubernetes, Observability & Site Reliability Engineering</a></h3>
           <p>Implemented EKS, AKS, and GKE platform patterns with Prometheus, Grafana, Datadog, Azure Monitor, and SRE practices focused on uptime, incident reduction, and operational visibility.</p>
           <div class="tagRow"><span class="tag">EKS/AKS/GKE</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">SRE</span></div>
           <div class="result"><strong>Specialists:</strong> EKS, AKS, GKE, Prometheus, Grafana, Datadog, logging, monitoring, incident response, and reliability engineering.</div>
         </div>
 
         <div class="card">
-          <h3>DevSecOps, Compliance & Audit Readiness</h3>
+          <h3><a href="/experience/devsecops-compliance-audit-readiness.html">DevSecOps, Compliance & Audit Readiness</a></h3>
           <p>Integrated security and compliance controls directly into delivery pipelines using tools such as SonarQube, OWASP ZAP, Snyk, Checkov, Prisma Cloud, and Aqua Security, while guiding teams on SOC 2, PCI, HIPAA, and OCC-aligned practices.</p>
           <div class="tagRow"><span class="tag">DevSecOps</span><span class="tag">SOC 2</span><span class="tag">PCI</span><span class="tag">HIPAA</span></div>
           <div class="result"><strong>Specialists:</strong> DevSecOps, application security, vulnerability scanning, policy enforcement, evidence automation, SOC 2, PCI, HIPAA, ISO, and enterprise controls.</div>
         </div>
 
         <div class="card">
-          <h3><a href="/services/cloud-migration.html">Cloud Migration, Platform Modernization, Data & FinOps</a></h3>
+          <h3><a href="/experience/migration-modernization-finops.html">Cloud Migration, Platform Modernization, Data & FinOps</a></h3>
           <p>Led and supported cloud migrations, infrastructure modernization, reusable IaC adoption, and cost optimization initiatives across enterprise environments including publishing, SaaS, finance, and healthcare-related workloads.</p>
           <div class="tagRow"><span class="tag">Migration</span><span class="tag">FinOps</span><span class="tag">Cloud Architecture</span><span class="tag">Automation</span></div>
           <div class="result"><strong>Specialists:</strong> cloud migration, modernization, cost optimization, data platform enablement, automation, operating model design, and continuous improvement.</div>
         </div>
 
         <div class="card">
-          <h3>Lakefront Pocono Rentals: Website & Direct Booking</h3>
+          <h3><a href="/experience/lakefront-pocono-rentals.html">Lakefront Pocono Rentals: Website & Direct Booking</a></h3>
           <p>Website design and digital growth work for <a href="https://lakefrontpoconorentals.com" target="_blank" rel="noreferrer">Lakefront Pocono Rentals</a>, a vacation-rental business in East Stroudsburg, Pennsylvania.</p>
           <div class="tagRow"><span class="tag">Website design</span><span class="tag">SEO</span><span class="tag">AI automation</span><span class="tag">AWS</span></div>
           <div class="result"><strong>Scope:</strong> marketing and SEO, AI-enabled automation, and an AWS-hosted website with a direct-booking experience. No performance metrics are claimed.</div>
         </div>
       </div>
+      <div class="heroActions"><a class="btn" href="/experience/index.html">Browse all experience</a></div>
     </div>
   </section>
 
@@ -903,7 +914,7 @@
           <p>How to investigate cloud spend, prioritize optimization, and build ongoing cost ownership.</p>
         </div>
       </div>
-      <div class="heroActions"><a class="btn" href="/insights/">Browse all insights</a></div>
+      <div class="heroActions"><a class="btn" href="/insights/index.html">Browse all insights</a></div>
     </div>
   </section>
 
@@ -918,19 +929,19 @@
 
       <div class="quotes">
         <div class="card">
-          <h3>Assess & plan</h3>
+          <h3><a href="/engagement/assess-and-plan.html">Assess & plan</a></h3>
           <p>Start with a bounded review, risk assessment, or roadmap. Get findings, priorities, and practical next-step options.</p>
         </div>
         <div class="card">
-          <h3>Deliver a defined project</h3>
+          <h3><a href="/engagement/defined-project.html">Deliver a defined project</a></h3>
           <p>Agree milestones and deliverables for architecture, migration, platform engineering, security, or resilience work.</p>
         </div>
         <div class="card">
-          <h3>Extend delivery capacity</h3>
+          <h3><a href="/engagement/extend-delivery-capacity.html">Extend delivery capacity</a></h3>
           <p>Arrange ongoing advisory or engineering support, with priorities and scope reviewed with your team.</p>
         </div>
       </div>
-      <div class="heroActions"><a class="btn primary" href="#contact">Discuss engagement options</a></div>
+      <div class="heroActions"><a class="btn primary" href="#contact">Discuss engagement options</a><a class="btn" href="/engagement/index.html">Compare all options</a></div>
     </div>
   </section>
 
@@ -1011,22 +1022,8 @@
             <a class="btn primary" href="https://calendly.com/oleg-levenkov" target="_blank" rel="noreferrer">Book via Calendly</a>
             <a class="btn" href="mailto:info@nycconsult.com">Email us</a>
           </div>
-          <div class="fineprint">Form submissions go to your email via API Gateway + Lambda + SES.</div>
         </div>
 
-        <div class="card">
-          <h3>Send a message</h3>
-          <form id="contactForm" class="form">
-            <input name="name" type="text" autocomplete="name" aria-label="Your name" placeholder="Your name" required>
-            <input name="email" type="email" autocomplete="email" aria-label="Work email" placeholder="Work email" required>
-            <input name="company" type="text" autocomplete="organization" aria-label="Company (optional)" placeholder="Company (optional)">
-            <textarea name="message" aria-label="Message" placeholder="What are you trying to build or fix? Timeline, cloud, constraints, compliance needs…" required></textarea>
-            <button class="btn primary" type="submit">Send message</button>
-          </form>
-          <p class="fineprint">Contact details are used to respond and are not included in analytics events. See the <a href="/privacy.html">privacy notice</a>.</p>
-          <div id="contactOk" class="notice ok">✅ Thanks — we’ll respond within 1 business day.</div>
-          <div id="contactErr" class="notice err">❌ Something went wrong. Please email <a href="mailto:info@nycconsult.com" style="text-decoration:underline;">info@nycconsult.com</a>.</div>
-        </div>
       </div>
     </div>
   </section>
@@ -1079,43 +1076,6 @@
         }
       });
     }
-
-    const CONTACT_API = "https://o1i32zh7g5.execute-api.us-east-1.amazonaws.com/prod/contact";
-    const form = document.getElementById("contactForm");
-    const okMsg = document.getElementById("contactOk");
-    const errMsg = document.getElementById("contactErr");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      okMsg.style.display = "none";
-      errMsg.style.display = "none";
-
-      const payload = {
-        name: form.name.value.trim(),
-        email: form.email.value.trim(),
-        company: form.company.value.trim(),
-        message: form.message.value.trim()
-      };
-
-      try {
-        const res = await fetch(CONTACT_API, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) throw new Error("API error");
-
-        form.reset();
-        okMsg.style.display = "block";
-        if (typeof window.gtag === "function") {
-          window.gtag('event', 'generate_lead', { method: 'contact_form' });
-        }
-      } catch (err) {
-        console.error(err);
-        errMsg.style.display = "block";
-      }
-    });
   </script>
 </body>
 </html>
