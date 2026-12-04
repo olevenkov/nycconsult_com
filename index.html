@@ -356,6 +356,8 @@
     }
     .pill b{ display:block; font-size: 18px; margin-bottom: 2px; }
     .pill span{ color: var(--muted); font-size: 13px; }
+    a.pill{ color: inherit; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+    a.pill:hover{ border-color: rgba(37,99,235,0.35); transform: translateY(-1px); }
 
     .trust{ padding: 12px 0 26px; }
     .trustRow{
@@ -676,10 +678,10 @@
           <h3>How we can help</h3>
           <figure class="heroArtwork" role="img" aria-label="New York City skyline at blue hour viewed from a rooftop"></figure>
           <div class="metric">
-            <div class="pill"><b>Cloud foundations</b><span>Architecture, landing zones & migration</span></div>
-            <div class="pill"><b>Security</b><span>Assessments, DevSecOps & readiness</span></div>
-            <div class="pill"><b>Resilience</b><span>Reliability, backup & recovery planning</span></div>
-            <div class="pill"><b>Cost & growth</b><span>FinOps and digital commerce</span></div>
+            <a class="pill" href="/services/cloud-foundations.html"><b>Cloud foundations</b><span>Architecture, landing zones & migration</span></a>
+            <a class="pill" href="/services/security.html"><b>Security</b><span>Assessments, DevSecOps & readiness</span></a>
+            <a class="pill" href="/services/resilience.html"><b>Resilience</b><span>Reliability, backup & recovery planning</span></a>
+            <a class="pill" href="/services/cost-and-growth.html"><b>Cost & growth</b><span>FinOps and digital commerce</span></a>
           </div>
           <div class="mini" style="margin-top:12px;">
             Start with a focused assessment, a defined project, or ongoing delivery support.
