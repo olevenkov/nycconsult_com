@@ -3,8 +3,8 @@
   "short_name": "NYCConsult",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#f5f8fc",
+  "theme_color": "#f5f8fc",
   "description": "Cloud, platform engineering, DevSecOps, SRE, Kubernetes, and compliance consulting for AWS, Azure, and GCP.",
   "icons": [
     {

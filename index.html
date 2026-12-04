@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="NYCConsult" />
   <meta name="application-name" content="NYCConsult" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#f5f8fc" />
   <meta name="msvalidate.01" content="09ED8703EE8950D93376FDD69F1416CB" />
   <link rel="canonical" href="https://nycconsult.com/" />
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -206,6 +206,11 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    :where(a, button, input, textarea, select, summary):focus-visible { outline: 3px solid #1769d2; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
     body{
       margin:0;
       font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
