@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="690" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17213a"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="30" y1="0" x2="690" y2="0">
+      <stop stop-color="#60a5fa"/>
+      <stop offset=".55" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="478" rx="28" fill="url(#panel)" stroke="#334155"/>
+  <text x="34" y="48" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">ASSESS &amp; PLAN</text>
+  <text x="686" y="48" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="end">A BOUNDED REVIEW · A CLEAR NEXT STEP</text>
+  <path d="M34 68H686" stroke="#334155"/>
+  <path d="M104 145H614" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <circle cx="104" cy="145" r="24" fill="#142a49" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="274" cy="145" r="24" fill="#242044" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="444" cy="145" r="24" fill="#242044" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="614" cy="145" r="24" fill="#14352f" stroke="#4ade80" stroke-width="2"/>
+    <text x="104" y="150" fill="#bfdbfe" font-size="12" font-weight="800">01</text>
+    <text x="274" y="150" fill="#ddd6fe" font-size="12" font-weight="800">02</text>
+    <text x="444" y="150" fill="#ddd6fe" font-size="12" font-weight="800">03</text>
+    <text x="614" y="150" fill="#bbf7d0" font-size="12" font-weight="800">04</text>
+    <text x="104" y="199" fill="#eaf0ff" font-size="14" font-weight="800">Set scope</text>
+    <text x="104" y="222" fill="#9fb4d5" font-size="11">Goals, systems,</text>
+    <text x="104" y="239" fill="#9fb4d5" font-size="11">boundaries</text>
+    <text x="274" y="199" fill="#eaf0ff" font-size="14" font-weight="800">Review evidence</text>
+    <text x="274" y="222" fill="#9fb4d5" font-size="11">Risks, controls,</text>
+    <text x="274" y="239" fill="#9fb4d5" font-size="11">readiness</text>
+    <text x="444" y="199" fill="#eaf0ff" font-size="14" font-weight="800">Rank findings</text>
+    <text x="444" y="222" fill="#9fb4d5" font-size="11">Risk, effort,</text>
+    <text x="444" y="239" fill="#9fb4d5" font-size="11">and value</text>
+    <text x="614" y="199" fill="#eaf0ff" font-size="14" font-weight="800">Plan next steps</text>
+    <text x="614" y="222" fill="#9fb4d5" font-size="11">Options and</text>
+    <text x="614" y="239" fill="#9fb4d5" font-size="11">roadmap</text>
+  </g>
+  <rect x="56" y="310" width="608" height="104" rx="18" fill="#111d31" stroke="#334155"/>
+  <rect x="77" y="333" width="6" height="58" rx="3" fill="url(#accent)"/>
+  <text x="104" y="348" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" letter-spacing="1">DELIVERABLE</text>
+  <text x="104" y="379" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700">Evidence-backed findings, priorities, and a practical roadmap</text>
+</svg>

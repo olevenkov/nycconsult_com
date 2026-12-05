@@ -91,9 +91,14 @@ article > header { margin-bottom: 22px; }
   inset: 0;
   background:
     linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.91) 48%, rgba(255,255,255,.78) 100%),
-    url("/assets/photos/nyc-rainy-evening.jpg") center / cover no-repeat;
+    var(--article-hero-image, url("/assets/photos/nyc-rainy-evening.jpg")) center / cover no-repeat;
   pointer-events: none;
 }
+.article-hero.engagement-index-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.assessment-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.defined-project-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
+.article-hero.extend-delivery-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
+.article-hero.understand-need-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
 .article-hero.insights-index-hero::before {
   background:
     linear-gradient(90deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.78) 52%, rgba(255,255,255,.62) 100%),

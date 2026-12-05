@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="690" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17213a"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="40" y1="0" x2="680" y2="0">
+      <stop stop-color="#60a5fa"/>
+      <stop offset=".5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="478" rx="28" fill="url(#panel)" stroke="#334155"/>
+  <text x="34" y="48" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">ONGOING DELIVERY PARTNERSHIP</text>
+  <text x="686" y="48" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="end">WORK ALONGSIDE YOUR TEAM</text>
+  <path d="M34 68H686" stroke="#334155"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="42" y="128" width="184" height="158" rx="18" fill="#111d31" stroke="#3b82f6" stroke-opacity=".7"/>
+    <rect x="268" y="128" width="184" height="158" rx="18" fill="#111d31" stroke="#8b5cf6" stroke-opacity=".7"/>
+    <rect x="494" y="128" width="184" height="158" rx="18" fill="#111d31" stroke="#22c55e" stroke-opacity=".6"/>
+    <circle cx="134" cy="174" r="19" fill="#3b82f6" fill-opacity=".2" stroke="#60a5fa"/>
+    <path d="M127 174h14m-7-7v14" stroke="#bfdbfe" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="360" cy="174" r="19" fill="#8b5cf6" fill-opacity=".2" stroke="#a78bfa"/>
+    <path d="M353 175c2-7 12-7 14 0m-11 5h8" stroke="#ddd6fe" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="586" cy="174" r="19" fill="#22c55e" fill-opacity=".15" stroke="#4ade80"/>
+    <path d="m579 174 5 5 9-10" stroke="#bbf7d0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="134" y="222" fill="#eaf0ff" font-size="14" font-weight="800">Set priorities</text>
+    <text x="134" y="246" fill="#9fb4d5" font-size="11">Agree the next useful</text>
+    <text x="134" y="263" fill="#9fb4d5" font-size="11">work with your team</text>
+    <text x="360" y="222" fill="#eaf0ff" font-size="14" font-weight="800">Work together</text>
+    <text x="360" y="246" fill="#9fb4d5" font-size="11">Advisory and hands-on</text>
+    <text x="360" y="263" fill="#9fb4d5" font-size="11">engineering support</text>
+    <text x="586" y="222" fill="#eaf0ff" font-size="14" font-weight="800">Review &amp; share</text>
+    <text x="586" y="246" fill="#9fb4d5" font-size="11">Check progress and</text>
+    <text x="586" y="263" fill="#9fb4d5" font-size="11">transfer knowledge</text>
+  </g>
+  <path d="M226 207h42m184 0h42" stroke="#64748b" stroke-width="2" stroke-dasharray="5 6"/>
+  <path d="m258 201 8 6-8 6m184-12 8 6-8 6" stroke="url(#accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M586 310c0 47-42 68-96 68H230c-54 0-96-21-96-68" stroke="url(#accent)" stroke-width="2" stroke-dasharray="5 7"/>
+  <path d="m126 317 8-8 8 8" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="360" y="414" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">Capacity and focus adapt as priorities change.</text>
+</svg>

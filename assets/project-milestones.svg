@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="690" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17213a"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="478" rx="28" fill="url(#panel)" stroke="#334155"/>
+  <text x="34" y="48" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">DEFINED PROJECT</text>
+  <text x="686" y="48" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="end">AGREE · DELIVER · HAND OFF</text>
+  <path d="M34 68H686" stroke="#334155"/>
+  <path d="M96 159H624" stroke="#334155" stroke-width="3"/>
+  <path d="M96 159H624" stroke="url(#accent)" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="36" y="118" width="148" height="184" rx="16" fill="#111d31" stroke="#3b82f6" stroke-opacity=".7"/>
+    <rect x="204" y="118" width="148" height="184" rx="16" fill="#111d31" stroke="#64748b"/>
+    <rect x="372" y="118" width="148" height="184" rx="16" fill="#111d31" stroke="#64748b"/>
+    <rect x="540" y="118" width="148" height="184" rx="16" fill="#111d31" stroke="#22c55e" stroke-opacity=".6"/>
+    <circle cx="110" cy="159" r="23" fill="#142a49" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="278" cy="159" r="23" fill="#17243a" stroke="#7c8da8" stroke-width="2"/>
+    <circle cx="446" cy="159" r="23" fill="#17243a" stroke="#7c8da8" stroke-width="2"/>
+    <circle cx="614" cy="159" r="23" fill="#14352f" stroke="#4ade80" stroke-width="2"/>
+    <text x="110" y="164" fill="#bfdbfe" font-size="12" font-weight="800">01</text>
+    <text x="278" y="164" fill="#cbd5e1" font-size="12" font-weight="800">02</text>
+    <text x="446" y="164" fill="#cbd5e1" font-size="12" font-weight="800">03</text>
+    <text x="614" y="164" fill="#bbf7d0" font-size="12" font-weight="800">04</text>
+    <text x="110" y="218" fill="#eaf0ff" font-size="13" font-weight="800">Agree scope</text>
+    <text x="110" y="242" fill="#9fb4d5" font-size="11">Outcome, owners,</text>
+    <text x="110" y="259" fill="#9fb4d5" font-size="11">acceptance criteria</text>
+    <text x="278" y="218" fill="#eaf0ff" font-size="13" font-weight="800">Design</text>
+    <text x="278" y="242" fill="#9fb4d5" font-size="11">Plan the work</text>
+    <text x="278" y="259" fill="#9fb4d5" font-size="11">and dependencies</text>
+    <text x="446" y="218" fill="#eaf0ff" font-size="13" font-weight="800">Deliver &amp; review</text>
+    <text x="446" y="242" fill="#9fb4d5" font-size="11">Visible progress</text>
+    <text x="446" y="259" fill="#9fb4d5" font-size="11">at each milestone</text>
+    <text x="614" y="218" fill="#eaf0ff" font-size="13" font-weight="800">Validate &amp; hand off</text>
+    <text x="614" y="242" fill="#9fb4d5" font-size="11">Document, test,</text>
+    <text x="614" y="259" fill="#9fb4d5" font-size="11">prepare to operate</text>
+  </g>
+  <rect x="76" y="352" width="568" height="54" rx="14" fill="#111d31" stroke="#334155"/>
+  <circle cx="105" cy="379" r="6" fill="#4ade80"/>
+  <text x="360" y="384" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">Reviewable deliverables make progress and “done” clear to everyone.</text>
+</svg>
