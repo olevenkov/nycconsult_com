@@ -131,7 +131,6 @@ li + li { margin-top: 8px; }
 .cta-row a:not(.button):hover { background: #f3f7fc; transform: translateY(-1px); }
 .related-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.certification-catalog-grid { margin-top: 24px; }
 .insight-card { min-width: 0; padding: 18px; border: 1px solid var(--page-border); border-radius: var(--page-radius); background: #fff; box-shadow: var(--page-shadow); }
 .insight-card h3 { margin: 0 0 8px; font-size: 1rem; }
 .insight-card h3 a { color: var(--page-text); text-decoration-color: rgba(19,45,77,.25); text-underline-offset: 3px; }
