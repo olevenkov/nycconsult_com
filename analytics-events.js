@@ -117,6 +117,12 @@
       return;
     }
 
+    const phoneLink = target.closest('a[href^="tel:"]');
+    if (phoneLink) {
+      window.gtag("event", "phone_click", { page_path: window.location.pathname, link_text: (phoneLink.textContent || "").trim().slice(0, 60), transport_type: "beacon" });
+      return;
+    }
+
     const emailLink = target.closest('a[href^="mailto:"]');
     if (emailLink) {
       window.gtag("event", "email_click", { page_path: window.location.pathname, link_text: (emailLink.textContent || "").trim().slice(0, 60), transport_type: "beacon" });

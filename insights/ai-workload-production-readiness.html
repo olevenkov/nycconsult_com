@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Workload Production Readiness Checklist | NYCConsult</title>
+  <meta name="description" content="A practical checklist for the cloud foundations behind an AI workload: identity, data access, network, deployment, monitoring, and spend limits.">
+  <link rel="canonical" href="https://nycconsult.com/insights/ai-workload-production-readiness.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta property="og:title" content="AI Workload Production Readiness Checklist | NYCConsult">
+  <meta property="og:description" content="A practical checklist for the cloud foundations behind an AI workload: identity, data access, network, deployment, monitoring, and spend limits.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nycconsult.com/insights/ai-workload-production-readiness.html">
+  <meta property="og:site_name" content="NYCConsult">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://nycconsult.com/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NYCConsult: secure your cloud, control costs, and get AI workloads ready for production">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Workload Production Readiness Checklist | NYCConsult">
+  <meta name="twitter:description" content="A practical checklist for the cloud foundations behind an AI workload: identity, data access, network, deployment, monitoring, and spend limits.">
+  <meta name="twitter:image" content="https://nycconsult.com/og-cover.png">
+  <meta name="twitter:image:alt" content="NYCConsult: secure your cloud, control costs, and get AI workloads ready for production">
+  <link rel="stylesheet" href="/subpage.css">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/analytics-events.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI workload production readiness checklist",
+    "description": "A practical checklist for the cloud foundations behind an AI workload: identity, data access, network, deployment, monitoring, and spend limits.",
+    "mainEntityOfPage": "https://nycconsult.com/insights/ai-workload-production-readiness.html",
+    "url": "https://nycconsult.com/insights/ai-workload-production-readiness.html",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "image": [
+      "https://nycconsult.com/og-cover.png"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "NYCConsult"
+    },
+    "publisher": {
+      "@id": "https://nycconsult.com/#organization"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://nycconsult.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Insights",
+        "item": "https://nycconsult.com/insights/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI workload readiness checklist",
+        "item": "https://nycconsult.com/insights/ai-workload-production-readiness.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header"><div class="page-container site-nav"><a class="site-brand" href="/"><span class="brand-mark" aria-hidden="true">NY</span><span>NYCConsult</span></a><nav class="site-links" aria-label="Primary navigation"><a href="/services/index.html">Services</a><a href="/services/small-business.html">Small business</a><a href="/experience/index.html">Experience</a><a href="/insights/index.html">Insights</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a class="button" href="/contact.html">Contact</a></nav></div></header>
+  <main class="page-container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/insights/index.html">Insights</a> / AI workload readiness checklist</nav>
+    <article>
+      <header class="article-hero">
+        <p class="eyebrow">AI infrastructure · Checklist</p>
+        <h1>AI workload production readiness checklist</h1>
+        <p class="lede">Before an AI-backed application or pipeline goes live, check the infrastructure around it. This checklist covers identity, data access, network exposure, deployment, monitoring, spend, and recovery. It does not cover model quality or legal review.</p>
+        <figure class="article-art"><img width="720" height="480" src="/assets/cloud-foundation.svg" alt="Cloud foundation diagram connecting identity, network, security guardrails, workloads, and operations"></figure>
+      </header>
+      <section>
+        <h2>1. Give the workload its own identity</h2>
+        <p>Use a dedicated role for the workload with only the permissions it needs. Keep separate identities for the workload, its deployment pipeline, and the people who operate it. Avoid shared or long-lived credentials, and review who can assume each role.</p>
+      </section>
+      <section>
+        <h2>2. Control data access</h2>
+        <p>List every data source the workload reads and writes. Classify how sensitive each one is, limit read access to what the workload needs, and log access so you can answer who or what read which data. Decide how long inputs, outputs, and logs are retained.</p>
+      </section>
+      <section class="content-card">
+        <h2>3. Limit network exposure</h2>
+        <p>Keep model, data, and administrative endpoints private where possible. Restrict outbound traffic to what the workload needs, and confirm that no management interface is reachable from the internet.</p>
+      </section>
+      <section>
+        <h2>4. Make deployment safe</h2>
+        <p>Define infrastructure and configuration as code, review changes before they reach production, release in stages, and confirm you can roll back quickly. Treat configuration that affects behavior as part of the release.</p>
+      </section>
+      <section>
+        <h2>5. Add observability</h2>
+        <p>Track errors, latency, and usage, and tie usage to an owner or team. Keep audit logs of who invoked the workload and what it accessed. Set alerts that reach someone who can act on them.</p>
+      </section>
+      <section class="content-card">
+        <h2>6. Set spend limits</h2>
+        <p>Apply budgets, alerts, and quotas to AI services before launch. Tag resources so spend is attributable, and agree who is responsible when a limit is hit. AI usage can be harder to forecast than traditional workloads, so review spend early and often.</p>
+      </section>
+      <section>
+        <h2>7. Plan for failure</h2>
+        <p>Agree how the application behaves when a dependency or model endpoint is unavailable. Set recovery objectives for the supporting services, back up what you cannot recreate, and rehearse the recovery.</p>
+      </section>
+      <section>
+        <h2>8. Assign ownership and write runbooks</h2>
+        <p>Name an owner for each component, document routine operations and incident steps, and record the open risks you have accepted. A short runbook the on-call engineer can follow is worth more than a long design document.</p>
+      </section>
+      <section class="content-card">
+        <h2>Related service and next step</h2>
+        <p><strong>Related service:</strong> <a href="/services/ai-production-readiness-review.html">AI Production Readiness Review</a>. Get a prioritized list of gaps to close before launch, tailored to your environment.</p>
+        <p><strong>Next step:</strong> <a href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">book a 15-minute call</a> or <a href="/contact.html">send us a message</a>.</p>
+      </section>
+      <div class="cta-row"><a class="button" href="/services/ai-production-readiness-review.html">AI Production Readiness Review</a><a href="/insights/cloud-finops-review.html">Cloud FinOps review guide</a><a href="/insights/index.html">All insights</a></div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="page-container"><p>NYCConsult · <a href="/">Home</a> · <a href="/services/index.html">Services</a> · <a href="/experience/index.html">Experience</a> · <a href="/approach/index.html">Approach</a> · <a href="/insights/index.html">Insights</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="mailto:info@nycconsult.com">info@nycconsult.com</a></p><p class="footer-nap">NYCConsult · 15 Wright St, Woodcliff Lake, NJ 07677 · <a href="tel:+16469440667">+1 (646) 944-0667</a></p></div></footer>
+</body>
+</html>

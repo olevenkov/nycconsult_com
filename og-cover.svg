@@ -15,8 +15,9 @@
   <rect x="82" y="88" width="76" height="76" rx="22" fill="url(#accent)"/>
   <text x="120" y="139" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="800" text-anchor="middle">NY</text>
   <text x="184" y="143" fill="#eaf0ff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700">NYCConsult</text>
-  <text x="82" y="290" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800">Cloud &amp; cybersecurity</text>
-  <text x="82" y="370" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800">consulting for business.</text>
-  <text x="84" y="454" fill="#b9c6e8" font-family="Arial, Helvetica, sans-serif" font-size="25">Cloud platforms · Penetration testing · HA/DR · FinOps</text>
-  <rect x="82" y="510" width="170" height="8" rx="4" fill="url(#accent)"/>
+  <text x="82" y="262" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800">Secure your cloud.</text>
+  <text x="82" y="332" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800">Control costs.</text>
+  <text x="82" y="402" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800">AI-ready workloads.</text>
+  <text x="84" y="466" fill="#b9c6e8" font-family="Arial, Helvetica, sans-serif" font-size="25">AWS · Azure · Google Cloud · Security · FinOps</text>
+  <rect x="82" y="520" width="170" height="8" rx="4" fill="url(#accent)"/>
 </svg>
