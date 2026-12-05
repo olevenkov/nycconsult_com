@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <script src="/analytics-events.js" defer></script>
-  <title>NYCConsult | Cloud, Cybersecurity & Platform Consulting</title>
+  <title>Secure Cloud, Control Costs, AI-Ready Workloads | NYCConsult</title>
   <meta name="description" content="Cloud and cybersecurity consulting: AWS, Azure, GCP, penetration testing, HA/DR, FinOps, and small-business websites, stores, and ad account security."/>
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="NYCConsult" />
@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
   <!-- Social preview -->
-  <meta property="og:title" content="NYCConsult | Cloud, Cybersecurity & Platform Consulting" />
+  <meta property="og:title" content="Secure Cloud, Control Costs, AI-Ready Workloads | NYCConsult" />
   <meta property="og:description" content="Cloud and cybersecurity consulting: AWS, Azure, GCP, penetration testing, HA/DR, FinOps, and small-business websites, stores, and ad account security." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nycconsult.com/" />
@@ -33,7 +33,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="NYCConsult cloud, cybersecurity, and digital commerce consulting" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NYCConsult | Cloud, Cybersecurity & Platform Consulting" />
+  <meta name="twitter:title" content="Secure Cloud, Control Costs, AI-Ready Workloads | NYCConsult" />
   <meta name="twitter:description" content="Cloud and cybersecurity consulting: AWS, Azure, GCP, penetration testing, HA/DR, FinOps, and small-business websites, stores, and ad account security." />
   <meta name="twitter:image" content="https://nycconsult.com/og-cover.png" />
   <meta name="twitter:image:alt" content="NYCConsult cloud, cybersecurity, and digital commerce consulting" />
@@ -283,13 +283,11 @@
     .btn.primary:hover{ filter: brightness(1.05); }
 
     header.hero{
-      padding: 62px 0 34px 0;
+      padding: 62px 0 40px 0;
       position:relative;
       isolation:isolate;
       overflow:hidden;
-      background:
-        linear-gradient(90deg, rgba(248,251,255,.96) 0%, rgba(248,251,255,.9) 48%, rgba(248,251,255,.72) 100%),
-        url("/assets/photos/nyc-midtown-dusk.jpg") center 48% / cover no-repeat;
+      background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
     }
     header.hero::after{
       content:"";
@@ -391,8 +389,12 @@
     }
     a.badge{ text-decoration: none; transition: border-color .15s ease, color .15s ease; }
     a.badge:hover{ color: var(--text); border-color: rgba(37,99,235,0.35); }
-    .goalHeading{ margin: 0 0 12px; font-size: 18px; }
-    .goalGrid{ margin-bottom: 34px; }
+    .workFigure{ margin:0 0 12px; }
+    .workFigure img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); }
+    .needLinks{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:12px 0 0; font-weight:700; }
+    .offerPrice{ margin:12px 0 0; font-weight:700; color:var(--brand); }
+    .grid.grid2{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 760px){ .grid.grid2{ grid-template-columns: 1fr; } }
     .proofRow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; max-width:640px; }
 
     section{ padding: 54px 0; }
@@ -644,7 +646,7 @@
         <div class="navlinks" aria-label="Primary navigation">
           <a href="#services">Services</a>
           <a href="#industries">Industries</a>
-          <a href="#approach">Approach</a>
+          <a href="/services/small-business.html">Small business</a>
           <a href="/about.html">About</a>
           <a href="#case-studies">Experience</a>
           <a href="#insights">Insights</a>
@@ -662,6 +664,7 @@
           <a href="#services">Services</a>
           <a href="#industries">Industries</a>
           <a href="#approach">Approach</a>
+          <a href="/services/small-business.html">Small business</a>
           <a href="/about.html">About</a>
           <a href="#case-studies">Experience</a>
           <a href="#insights">Insights</a>
@@ -677,63 +680,94 @@
     <div class="container">
       <div class="heroGrid">
         <div>
-          <div class="kicker"><span class="dot"></span> Enterprise technology consulting</div>
-          <h1>Build, secure, and operate cloud platforms with confidence.</h1>
+          <div class="kicker"><span class="dot"></span> Senior cloud architecture for technology teams</div>
+          <h1>Secure your cloud. Control costs. Get AI workloads ready for production.</h1>
           <p class="lead">
-            With <strong>20+ years in business</strong>, NYCConsult helps organizations modernize cloud infrastructure, strengthen security, and improve reliability. Our specialist teams support AWS, Azure, Google Cloud, platform engineering, cloud FinOps, and small-business digital commerce.
+            NYCConsult helps technology teams design, migrate, and operate secure infrastructure on AWS, Azure, and Google Cloud. Work directly with a senior cloud architect on a focused assessment, an implementation project, or ongoing advisory.
           </p>
           <div class="heroActions">
-            <a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a strategy call</a>
-            <a class="btn" href="#services">Explore services</a>
-            <a class="btn" href="#case-studies">See delivery experience</a>
-          </div>
-          <div class="mini">
-            Service pages include example project scopes and starting estimates.
+            <a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute strategy call</a>
+            <a class="btn" href="#work">See recent work</a>
           </div>
           <div class="proofRow" aria-label="Credentials and case studies">
             <a class="badge" href="/about.html">3 AWS certifications</a>
             <a class="badge" href="/about.html">Terraform certified</a>
-            <a class="badge" href="/experience/cloud-architecture-secure-cicd.html">Case study: secure landing zones</a>
-            <a class="badge" href="/experience/lakefront-pocono-rentals.html">Case study: direct-booking website</a>
+            <a class="badge" href="/experience/cloud-architecture-secure-cicd.html">Case study: secure AWS &amp; Azure landing zones</a>
+            <a class="badge" href="/experience/devsecops-compliance-audit-readiness.html">Case study: DevSecOps &amp; audit readiness</a>
           </div>
         </div>
 
-        <aside class="heroCard" aria-label="Value highlights">
-          <h3>How we can help</h3>
-          <figure class="heroArtwork" role="img" aria-label="New York City skyline at blue hour viewed from a rooftop"></figure>
-          <div class="metric">
-            <a class="pill" href="/services/cloud-foundations.html"><b>Cloud foundations</b><span>Architecture, landing zones & migration</span></a>
-            <a class="pill" href="/services/security.html"><b>Security</b><span>Assessments, DevSecOps & readiness</span></a>
-            <a class="pill" href="/services/resilience.html"><b>Resilience</b><span>Reliability, backup & recovery planning</span></a>
-            <a class="pill" href="/services/cost-and-growth.html"><b>Cost & growth</b><span>FinOps and digital commerce</span></a>
-          </div>
-          <div class="mini" style="margin-top:12px;">
-            Start with a focused assessment, a defined project, or ongoing delivery support.
-          </div>
+        <aside class="heroCard" aria-label="Example of how we structure a cloud foundation">
+          <h3>How we structure a secure cloud foundation</h3>
+          <figure class="workFigure"><img width="720" height="480" src="/assets/landing-zone-reference.svg" alt="Illustrative reference landing zone with management, security, and shared-services accounts above production, non-production, and sandbox accounts, with guardrails across all accounts"></figure>
+          <p class="mini">Illustrative reference architecture, not a specific client. <a href="/experience/cloud-architecture-secure-cicd.html">Read the landing-zone case study</a>.</p>
         </aside>
       </div>
     </div>
   </header>
 
-  <div class="trust">
+  <section id="needs">
     <div class="container">
-      <div class="trustRow">
-        <div class="left">Cloud platform expertise</div>
-        <div class="badges" aria-label="Capabilities badges">
-          <a class="badge provider" href="/services/cloud-consulting.html">AWS</a>
-          <a class="badge provider" href="/services/cloud-consulting.html">Microsoft Azure</a>
-          <a class="badge provider" href="/services/cloud-consulting.html">Google Cloud</a>
-          <a class="badge" href="/experience/cloud-architecture-secure-cicd.html">Terraform IaC</a>
-          <a class="badge" href="/services/kubernetes-consulting.html">Kubernetes (EKS/AKS/GKE)</a>
-          <a class="badge" href="/experience/cloud-architecture-secure-cicd.html">CI/CD & GitOps</a>
-          <a class="badge" href="/services/security.html">Zero Trust</a>
-          <a class="badge" href="/experience/devsecops-compliance-audit-readiness.html">SOC 2 • PCI • HIPAA • ISO • OCC</a>
-          <a class="badge" href="/experience/kubernetes-observability-sre.html">SRE & Observability</a>
-          <a class="badge" href="/services/high-availability-disaster-recovery.html">High Availability & DR</a>
+      <div class="sectionHead">
+        <div>
+          <p class="sectionEyebrow">Where we help</p>
+          <h2>What are you trying to get done?</h2>
+          <p>Most engagements start with one of these four needs, each with a clear first step.</p>
         </div>
       </div>
+      <div class="grid grid2">
+        <div class="card"><h3>Secure or migrate a regulated cloud environment</h3><p>AWS, Azure, and Google Cloud landing zones, Terraform, identity, logging, and audit readiness.</p><p class="needLinks"><a href="/services/cloud-security-landing-zone-review.html">Cloud Security &amp; Landing Zone Review</a><a href="/services/cloud-migration.html">Cloud migration</a></p></div>
+        <div class="card"><h3>Reduce cloud and AI spend</h3><p>Billing allocation, budget alerts, commitment review, and a prioritized list of savings opportunities.</p><p class="needLinks"><a href="/services/cloud-ai-cost-review.html">Cloud &amp; AI Cost Review</a><a href="/services/cloud-finops.html">Cloud FinOps</a></p></div>
+        <div class="card"><h3>Get an AI workload ready for production</h3><p>Review identity, data access, network controls, observability, and spend limits before rollout. An infrastructure and security readiness review, not model development.</p><p class="needLinks"><a href="/services/ai-production-readiness-review.html">AI Production Readiness Review</a></p></div>
+        <div class="card"><h3>Improve platform reliability and delivery</h3><p>Kubernetes, CI/CD, incident readiness, backup and recovery testing, and platform engineering. Your team receives documented runbooks, agreed recovery expectations, and reusable delivery templates.</p><p class="needLinks"><a href="/services/platform-engineering.html">Platform engineering</a><a href="/services/resilience.html">Resilience</a></p></div>
+      </div>
+      <p class="mini">Why these four: in Flexera’s <a href="https://info.flexera.com/CM-REPORT-State-of-the-Cloud" target="_blank" rel="noreferrer">2026 State of the Cloud report</a>, cost (85%) and security (82%) were the leading cloud challenges for organizations.</p>
     </div>
-  </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div class="sectionHead">
+        <div>
+          <h2>Recent work</h2>
+          <p>Anonymized examples of what we deliver. Client details are confidential, so these describe the environment and the work rather than naming organizations.</p>
+        </div>
+      </div>
+      <div class="grid grid2">
+        <div class="card">
+          <h3><a href="/experience/cloud-architecture-secure-cicd.html">Secure landing zones on AWS and Azure</a></h3>
+          <p><strong>Environment:</strong> cloud foundations across AWS and Azure.</p>
+          <p><strong>What we did:</strong> designed secure landing zones and policy-enforced foundations using Terraform, Vault, AWS SCPs, IAM, KMS, and GitOps-based delivery workflows.</p>
+          <div class="tagRow"><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">AWS/Azure</span><span class="tag">GitOps</span></div>
+        </div>
+        <div class="card">
+          <h3><a href="/experience/devsecops-compliance-audit-readiness.html">DevSecOps and audit readiness</a></h3>
+          <p><strong>Environment:</strong> delivery pipelines in regulated settings.</p>
+          <p><strong>What we did:</strong> built security and compliance controls into pipelines and guided teams on SOC 2, PCI, HIPAA, and OCC-aligned practices.</p>
+          <div class="tagRow"><span class="tag">DevSecOps</span><span class="tag">SOC 2</span><span class="tag">PCI</span><span class="tag">HIPAA</span></div>
+        </div>
+      </div>
+      <div class="heroActions"><a class="btn" href="/experience/index.html">All delivery experience</a><a class="btn" href="/services/small-business.html">Small business: websites &amp; direct booking</a></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="container">
+      <div class="sectionHead">
+        <div>
+          <h2>Start with a focused engagement</h2>
+          <p>Four clear starting points, each with a defined scope and deliverable.</p>
+        </div>
+      </div>
+      <div class="grid grid2">
+        <div class="card"><h3><a href="/services/cloud-ai-cost-review.html">Cloud &amp; AI Cost Review</a></h3><p>A spending baseline, major cost drivers, prioritized savings opportunities, and a plan for budgets and alerts.</p><p class="offerPrice">From $2,450 USD</p></div>
+        <div class="card"><h3><a href="/services/cloud-security-landing-zone-review.html">Cloud Security &amp; Landing Zone Review</a></h3><p>A review of identity, networking, logging, and infrastructure-as-code controls, with risk-ranked findings and an implementation roadmap.</p><p class="offerPrice">Scoped after a short call</p></div>
+        <div class="card"><h3><a href="/services/ai-production-readiness-review.html">AI Production Readiness Review</a></h3><p>A review of data access, deployment, monitoring, and cost controls, with a list of gaps to close before launch.</p><p class="offerPrice">Scoped after a short call</p></div>
+        <div class="card"><h3><a href="/services/fractional-cloud-architect.html">Fractional Cloud Architect</a></h3><p>A defined monthly allocation for architecture reviews, roadmap decisions, and engineering guidance.</p><p class="offerPrice">Scoped after a short call</p></div>
+      </div>
+      <div class="heroActions"><a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute strategy call</a><a class="btn" href="mailto:info@nycconsult.com">Email us your project</a><a class="btn" href="/services/index.html">See all services</a></div>
+    </div>
+  </section>
 
   <section id="services">
     <div class="container">
@@ -743,16 +777,6 @@
           <h2>Comprehensive cloud consulting for what's next.</h2>
           <p>Practical cloud, cybersecurity, resilience, and digital commerce services shaped around your environment and business needs.</p>
         </div>
-      </div>
-
-      <h3 class="goalHeading">What do you want to accomplish?</h3>
-      <div class="grid goalGrid">
-        <div class="card"><h3><a href="/services/cloud-migration.html">Migrate to the cloud</a></h3><p>Assess workloads, plan migration waves, and hand off to operations.</p></div>
-        <div class="card"><h3><a href="/services/security.html">Improve security</a></h3><p>Assessments, penetration testing, and DevSecOps built into delivery.</p></div>
-        <div class="card"><h3><a href="/services/cloud-finops.html">Reduce cloud costs</a></h3><p>Make spend visible, assign owners, and prioritize optimization.</p></div>
-        <div class="card"><h3><a href="/services/resilience.html">Plan for outages</a></h3><p>Recovery objectives, backup and restore, failover, and runbooks.</p></div>
-        <div class="card"><h3><a href="/services/platform-engineering.html">Build a developer platform</a></h3><p>Golden paths, reusable templates, and secure self-service.</p></div>
-        <div class="card"><h3><a href="/services/small-business.html">Build a direct-booking website</a></h3><p>A website or online store, inventory connections, and safer ad accounts.</p></div>
       </div>
 
       <div class="grid">

@@ -113,13 +113,13 @@
 
     const calendlyLink = target.closest('a[href^="https://calendly.com/"]');
     if (calendlyLink) {
-      window.gtag("event", "calendly_click", { page_path: window.location.pathname, transport_type: "beacon" });
+      window.gtag("event", "calendly_click", { page_path: window.location.pathname, link_text: (calendlyLink.textContent || "").trim().slice(0, 60), transport_type: "beacon" });
       return;
     }
 
     const emailLink = target.closest('a[href^="mailto:"]');
     if (emailLink) {
-      window.gtag("event", "email_click", { page_path: window.location.pathname, transport_type: "beacon" });
+      window.gtag("event", "email_click", { page_path: window.location.pathname, link_text: (emailLink.textContent || "").trim().slice(0, 60), transport_type: "beacon" });
     }
   });
 
