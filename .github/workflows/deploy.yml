@@ -44,7 +44,8 @@ jobs:
         shell: bash
         run: |
           mkdir "$RUNNER_TEMP/nycconsult-site"
-          git archive HEAD -- '*.html' '*.css' '*.js' '*.png' '*.jpg' '*.jpeg' '*.webp' '*.gif' '*.svg' '*.ico' '*.woff' '*.woff2' '*.pdf' robots.txt sitemap.xml site.webmanifest |
+          git ls-files -z -- '*.html' '*.css' '*.js' '*.png' '*.jpg' '*.webp' '*.gif' '*.svg' '*.ico' '*.woff' '*.woff2' '*.pdf' robots.txt sitemap.xml site.webmanifest |
+            tar -c --null -T - |
             tar -x -C "$RUNNER_TEMP/nycconsult-site"
           test -s "$RUNNER_TEMP/nycconsult-site/index.html"
 
