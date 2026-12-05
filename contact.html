@@ -95,20 +95,6 @@
           </div>
         </div>
       </section>
-      <section class="content-card" id="send-message">
-        <p>Prefer to write? Tell us about your project and we will reply within 1 business day. You can also book a call or email us directly.</p>
-        <form id="contactForm" class="contact-form" novalidate>
-          <label>Your name<input name="name" type="text" autocomplete="name" required></label>
-          <label>Work email<input name="email" type="email" autocomplete="email" required></label>
-          <label>Company (optional)<input name="company" type="text" autocomplete="organization"></label>
-          <label>Project details<textarea name="message" placeholder="What are you trying to build or fix? Timeline, cloud, constraints, compliance needs…" required></textarea></label>
-          <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-          <button type="submit">Send message</button>
-        </form>
-        <p class="pricing-note">Contact details are used to respond and are not included in analytics events. Please do not include passwords, payment-card, or health information. See the <a href="/privacy.html">privacy notice</a>.</p>
-        <div id="contactOk" class="form-notice ok" role="status">Thanks. We will respond within 1 business day.</div>
-        <div id="contactErr" class="form-notice err" role="alert">Something went wrong. Please email <a href="mailto:info@nycconsult.com">info@nycconsult.com</a> or book a call.</div>
-      </section>
       <section class="content-card">
         <h2>What to include</h2>
         <ul>
@@ -134,48 +120,5 @@
     </article>
   </main>
   <footer class="site-footer"><div class="page-container"><p>NYCConsult · <a href="/">Home</a> · <a href="/services/index.html">Services</a> · <a href="/experience/index.html">Experience</a> · <a href="/approach/index.html">Approach</a> · <a href="/insights/index.html">Insights</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="mailto:info@nycconsult.com">info@nycconsult.com</a></p><p class="footer-nap">NYCConsult · 15 Wright St, Woodcliff Lake, NJ 07677 · <a href="tel:+16469440667">+1 (646) 944-0667</a></p></div></footer>
-  <script>
-    (function () {
-      var CONTACT_API = "https://o1i32zh7g5.execute-api.us-east-1.amazonaws.com/prod/contact";
-      var form = document.getElementById("contactForm");
-      var ok = document.getElementById("contactOk");
-      var err = document.getElementById("contactErr");
-      if (!form) return;
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        ok.style.display = "none";
-        err.style.display = "none";
-        if (form.website.value) return; // honeypot: bots fill hidden fields
-        var payload = {
-          name: form.name.value.trim(),
-          email: form.email.value.trim(),
-          company: form.company.value.trim(),
-          message: form.message.value.trim()
-        };
-        if (!payload.name || !payload.email || payload.message.length < 10 || !form.email.checkValidity()) {
-          err.textContent = "Please enter your name, a valid email, and a message of at least 10 characters.";
-          err.style.display = "block";
-          return;
-        }
-        var button = form.querySelector("button[type=submit]");
-        button.disabled = true;
-        fetch(CONTACT_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-          .then(function (res) {
-            if (!res.ok) throw new Error("API error");
-            form.reset();
-            ok.style.display = "block";
-            if (typeof window.gtag === "function") {
-              window.gtag("event", "generate_lead", { method: "contact_form", page_path: window.location.pathname });
-            }
-          })
-          .catch(function (e) {
-            console.error(e);
-            err.textContent = "Something went wrong. Please email info@nycconsult.com or book a call.";
-            err.style.display = "block";
-          })
-          .finally(function () { button.disabled = false; });
-      });
-    })();
-  </script>
 </body>
 </html>
