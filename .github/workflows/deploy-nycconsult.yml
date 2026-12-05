@@ -1,0 +1,67 @@
+name: Deploy NYCConsult Website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: nycconsult-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare static website
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+        run: |
+          : "${AWS_ROLE_ARN:?Set the AWS_ROLE_ARN repository variable}"
+          : "${AWS_REGION:?Set the AWS_REGION repository variable}"
+          : "${CLOUDFRONT_DISTRIBUTION_ID:?Set the CLOUDFRONT_DISTRIBUTION_ID repository variable}"
+          if [[ "$S3_BUCKET" != "www.nycconsult.com" ]]; then
+            echo "::error::Set S3_BUCKET to www.nycconsult.com"
+            exit 1
+          fi
+
+          site="$RUNNER_TEMP/nycconsult-site"
+          mkdir -p "$site"
+          cp -r approach assets engagement experience industries insights services "$site/"
+          cp -- *.html *.js *.css *.png brand-icon.svg og-cover.svg favicon.ico \
+            robots.txt site.webmanifest sitemap.xml "$site/"
+          find "$site" -type f -name '.DS_Store' -delete
+          test -s "$site/index.html"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: GitHubActions-NYCConsult
+
+      - name: Deploy website to S3
+        run: |
+          aws s3 sync "$RUNNER_TEMP/nycconsult-site/" \
+            "s3://$S3_BUCKET/" \
+            --delete
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+            --paths "/*"
