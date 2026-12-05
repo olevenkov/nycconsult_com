@@ -131,8 +131,7 @@ li + li { margin-top: 8px; }
 .cta-row a:not(.button):hover { background: #f3f7fc; transform: translateY(-1px); }
 .related-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.certification-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.certification-catalog-grid { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--page-border); }
+.certification-catalog-grid { margin-top: 24px; }
 .insight-card { min-width: 0; padding: 18px; border: 1px solid var(--page-border); border-radius: var(--page-radius); background: #fff; box-shadow: var(--page-shadow); }
 .insight-card h3 { margin: 0 0 8px; font-size: 1rem; }
 .insight-card h3 a { color: var(--page-text); text-decoration-color: rgba(19,45,77,.25); text-underline-offset: 3px; }
@@ -187,7 +186,6 @@ li + li { margin-top: 8px; }
 
 @media (max-width: 620px) {
   .page-container { padding-inline: 16px; }
-  .certification-grid { grid-template-columns: 1fr; }
   .site-nav { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 12px; gap: 6px; }
   .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
   .site-links { justify-content: flex-start; gap: 2px; }
