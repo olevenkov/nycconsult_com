@@ -109,9 +109,17 @@
     const target = event.target;
     if (!(target instanceof Element)) return;
 
+    if (choice !== "accepted" || typeof window.gtag !== "function") return;
+
     const calendlyLink = target.closest('a[href^="https://calendly.com/"]');
-    if (calendlyLink && choice === "accepted" && typeof window.gtag === "function") {
-      window.gtag("event", "calendly_click", { transport_type: "beacon" });
+    if (calendlyLink) {
+      window.gtag("event", "calendly_click", { page_path: window.location.pathname, transport_type: "beacon" });
+      return;
+    }
+
+    const emailLink = target.closest('a[href^="mailto:"]');
+    if (emailLink) {
+      window.gtag("event", "email_click", { page_path: window.location.pathname, transport_type: "beacon" });
     }
   });
 

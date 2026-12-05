@@ -47,22 +47,22 @@
   </script>
 </head>
 <body>
-  <header class="site-header"><div class="page-container site-nav"><a class="site-brand" href="/"><span class="brand-mark" aria-hidden="true">NY</span><span>NYCConsult</span></a><nav class="site-links" aria-label="Primary navigation"><a href="/services/index.html">Services</a><a href="/experience/index.html">Experience</a><a href="/#insights">Insights</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a class="button" href="/contact.html">Contact</a></nav></div></header>
+  <header class="site-header"><div class="page-container site-nav"><a class="site-brand" href="/"><span class="brand-mark" aria-hidden="true">NY</span><span>NYCConsult</span></a><nav class="site-links" aria-label="Primary navigation"><a href="/services/index.html">Services</a><a href="/experience/index.html">Experience</a><a href="/insights/index.html">Insights</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a class="button" href="/contact.html">Contact</a></nav></div></header>
   <main class="page-container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Contact</nav>
     <article>
       <header class="article-hero">
         <p class="eyebrow">Contact</p>
         <h1>Tell us what you are trying to build or fix</h1>
-        <p class="lede">Book a strategy call or send an email. We respond within 1 business day.</p>
+        <p class="lede">Book a strategy call, send a message, or email us. We respond within 1 business day.</p>
         <figure class="article-art"><img width="720" height="480" src="/assets/nyc-skyline.svg" alt="Illustration of the New York City skyline"></figure>
       </header>
       <section class="insights-index-list">
-        <h2>Two ways to reach us</h2>
+        <h2>Ways to reach us</h2>
         <div class="insights-grid">
           <div class="insight-card">
             <p class="eyebrow">Fastest</p>
-            <h3><a href="https://calendly.com/oleg-levenkov" target="_blank" rel="noreferrer">Book a strategy call</a></h3>
+            <h3><a href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a strategy call</a></h3>
             <p>Pick a time that suits you on Calendly for a conversation about your environment, goals, and options.</p>
           </div>
           <div class="insight-card">
@@ -71,6 +71,21 @@
             <p>Send a short description of your project. Urgent issues: include URGENT in the subject and a callback number.</p>
           </div>
         </div>
+      </section>
+      <section class="content-card" id="send-message">
+        <h2>Send a message</h2>
+        <p>Prefer to write? Tell us about your project and we will reply within 1 business day. You can also book a call or email us directly.</p>
+        <form id="contactForm" class="contact-form" novalidate>
+          <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Company (optional)<input name="company" type="text" autocomplete="organization"></label>
+          <label>Project details<textarea name="message" placeholder="What are you trying to build or fix? Timeline, cloud, constraints, compliance needs…" required></textarea></label>
+          <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button type="submit">Send message</button>
+        </form>
+        <p class="pricing-note">Contact details are used to respond and are not included in analytics events. Please do not include passwords, payment-card, or health information. See the <a href="/privacy.html">privacy notice</a>.</p>
+        <div id="contactOk" class="form-notice ok" role="status">Thanks. We will respond within 1 business day.</div>
+        <div id="contactErr" class="form-notice err" role="alert">Something went wrong. Please email <a href="mailto:info@nycconsult.com">info@nycconsult.com</a> or book a call.</div>
       </section>
       <section class="content-card">
         <h2>What to include</h2>
@@ -84,12 +99,59 @@
         <p>Please do not send passwords, payment-card information, health information, or other sensitive data by email. See the <a href="/privacy.html">privacy notice</a> for how contact information is handled.</p>
       </section>
       <section>
+        <h2>Follow NYCConsult</h2>
+        <p>Find us on <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">LinkedIn</a>.</p>
+      </section>
+      <section>
         <h2>Not sure where to start?</h2>
         <p>Browse the <a href="/services/index.html">services</a>, see how we <a href="/engagement/index.html">work together</a>, or read the <a href="/faq.html">frequently asked questions</a>.</p>
       </section>
-      <div class="cta-row"><a class="button" href="https://calendly.com/oleg-levenkov" target="_blank" rel="noreferrer">Book a strategy call</a><a href="mailto:info@nycconsult.com">Email us</a></div>
+      <div class="cta-row"><a class="button" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a strategy call</a><a href="mailto:info@nycconsult.com">Email us</a></div>
     </article>
   </main>
-  <footer class="site-footer"><div class="page-container"><p>NYCConsult · <a href="/">Home</a> · <a href="/services/index.html">Services</a> · <a href="/experience/index.html">Experience</a> · <a href="/approach/index.html">Approach</a> · <a href="/insights/index.html">Insights</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@nycconsult.com">info@nycconsult.com</a></p></div></footer>
+  <footer class="site-footer"><div class="page-container"><p>NYCConsult · <a href="/">Home</a> · <a href="/services/index.html">Services</a> · <a href="/experience/index.html">Experience</a> · <a href="/approach/index.html">Approach</a> · <a href="/insights/index.html">Insights</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/contact.html">Contact</a> · <a href="/privacy.html">Privacy</a> · <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="mailto:info@nycconsult.com">info@nycconsult.com</a></p></div></footer>
+  <script>
+    (function () {
+      var CONTACT_API = "https://o1i32zh7g5.execute-api.us-east-1.amazonaws.com/prod/contact";
+      var form = document.getElementById("contactForm");
+      var ok = document.getElementById("contactOk");
+      var err = document.getElementById("contactErr");
+      if (!form) return;
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        ok.style.display = "none";
+        err.style.display = "none";
+        if (form.website.value) return; // honeypot: bots fill hidden fields
+        var payload = {
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          company: form.company.value.trim(),
+          message: form.message.value.trim()
+        };
+        if (!payload.name || !payload.email || payload.message.length < 10 || !form.email.checkValidity()) {
+          err.textContent = "Please enter your name, a valid email, and a message of at least 10 characters.";
+          err.style.display = "block";
+          return;
+        }
+        var button = form.querySelector("button[type=submit]");
+        button.disabled = true;
+        fetch(CONTACT_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (res) {
+            if (!res.ok) throw new Error("API error");
+            form.reset();
+            ok.style.display = "block";
+            if (typeof window.gtag === "function") {
+              window.gtag("event", "generate_lead", { method: "contact_form", page_path: window.location.pathname });
+            }
+          })
+          .catch(function (e) {
+            console.error(e);
+            err.textContent = "Something went wrong. Please email info@nycconsult.com or book a call.";
+            err.style.display = "block";
+          })
+          .finally(function () { button.disabled = false; });
+      });
+    })();
+  </script>
 </body>
 </html>
