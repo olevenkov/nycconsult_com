@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="690" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17213a"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="48" y1="0" x2="672" y2="0">
+      <stop stop-color="#60a5fa"/>
+      <stop offset=".5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="478" rx="28" fill="url(#panel)" stroke="#334155"/>
+  <text x="34" y="48" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">DIRECT-BOOKING GUEST JOURNEY</text>
+  <text x="686" y="48" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="end">LAKEFRONT POCONO RENTALS</text>
+  <path d="M34 68H686" stroke="#334155"/>
+  <path d="M104 152H616" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="34" y="112" width="142" height="116" rx="15" fill="#111d31" stroke="#3b82f6" stroke-opacity=".7"/>
+    <rect x="204" y="112" width="142" height="116" rx="15" fill="#111d31" stroke="#8b5cf6" stroke-opacity=".7"/>
+    <rect x="374" y="112" width="142" height="116" rx="15" fill="#111d31" stroke="#a78bfa" stroke-opacity=".65"/>
+    <rect x="544" y="112" width="142" height="116" rx="15" fill="#111d31" stroke="#22c55e" stroke-opacity=".6"/>
+    <circle cx="105" cy="152" r="19" fill="#142a49" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="275" cy="152" r="19" fill="#242044" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="445" cy="152" r="19" fill="#242044" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="615" cy="152" r="19" fill="#14352f" stroke="#4ade80" stroke-width="2"/>
+    <text x="105" y="157" fill="#bfdbfe" font-size="11" font-weight="800">01</text>
+    <text x="275" y="157" fill="#ddd6fe" font-size="11" font-weight="800">02</text>
+    <text x="445" y="157" fill="#ddd6fe" font-size="11" font-weight="800">03</text>
+    <text x="615" y="157" fill="#bbf7d0" font-size="11" font-weight="800">04</text>
+    <text x="105" y="193" fill="#eaf0ff" font-size="12" font-weight="800">Find</text>
+    <text x="105" y="211" fill="#9fb4d5" font-size="10">SEO + marketing</text>
+    <text x="275" y="193" fill="#eaf0ff" font-size="12" font-weight="800">Explore</text>
+    <text x="275" y="211" fill="#9fb4d5" font-size="10">Rental website</text>
+    <text x="445" y="193" fill="#eaf0ff" font-size="12" font-weight="800">Book directly</text>
+    <text x="445" y="211" fill="#9fb4d5" font-size="10">Booking experience</text>
+    <text x="615" y="193" fill="#eaf0ff" font-size="12" font-weight="800">Follow up</text>
+    <text x="615" y="211" fill="#9fb4d5" font-size="10">Guest operations</text>
+  </g>
+  <path d="M176 170h28m142 0h28m142 0h28" stroke="#64748b" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="m195 164 8 6-8 6m170-12 8 6-8 6m170-12 8 6-8 6" stroke="url(#accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="284" width="564" height="94" rx="16" fill="#111d31" stroke="#475569"/>
+  <text x="360" y="314" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" letter-spacing="1" text-anchor="middle">SUPPORTING THE EXPERIENCE</text>
+  <g font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="112" y="334" width="142" height="28" rx="9" fill="#142a49"/>
+    <rect x="289" y="334" width="142" height="28" rx="9" fill="#242044"/>
+    <rect x="466" y="334" width="142" height="28" rx="9" fill="#14352f"/>
+    <text x="183" y="353" fill="#bfdbfe">AWS hosting</text>
+    <text x="360" y="353" fill="#ddd6fe">AI automation</text>
+    <text x="537" y="353" fill="#bbf7d0">Site operations</text>
+  </g>
+  <text x="360" y="424" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="middle">Website design, direct booking, marketing, SEO, and automation.</text>
+</svg>

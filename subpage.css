@@ -99,6 +99,55 @@ article > header { margin-bottom: 22px; }
 .article-hero.defined-project-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
 .article-hero.extend-delivery-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
 .article-hero.understand-need-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
+.article-hero.experience-cloud-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.experience-kubernetes-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
+.article-hero.experience-devsecops-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.experience-migration-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
+.article-hero.experience-pocono-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
+.article-hero.industry-index-hero::before {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.78) 52%, rgba(255,255,255,.62) 100%),
+    url("/assets/photos/nyc-sunset-skyline.jpg") center 42% / cover no-repeat;
+}
+.article-hero.industry-fintech-hero { --article-hero-image: url("/assets/photos/nyc-twilight-reflections.jpg"); }
+.article-hero.industry-healthcare-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.industry-legal-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.industry-saas-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
+.article-hero.industry-ecommerce-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
+.article-hero.industry-data-ai-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
+.article-hero.industry-public-sector-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.insight-ad-account-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
+.article-hero.insight-finops-hero { --article-hero-image: url("/assets/photos/nyc-twilight-reflections.jpg"); }
+.article-hero.insight-migration-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
+.article-hero.insight-devsecops-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.insight-recovery-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.insight-kubernetes-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
+.article-hero.insight-landing-zone-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.insight-security-assessment-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.service-index-hero::before {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.78) 52%, rgba(255,255,255,.62) 100%),
+    url("/assets/photos/nyc-midtown-dusk.jpg") center 42% / cover no-repeat;
+}
+.article-hero.service-cost-growth-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
+.article-hero.service-ai-cost-hero { --article-hero-image: url("/assets/photos/nyc-twilight-reflections.jpg"); }
+.article-hero.service-platform-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
+.article-hero.service-small-business-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
+.article-hero.service-small-business-commerce-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
+.article-hero.service-security-resilience-cost-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.service-cloud-security-review-hero { --article-hero-image: url("/assets/photos/nyc-twilight-reflections.jpg"); }
+.article-hero.service-devsecops-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.service-security-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.service-ai-production-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
+.article-hero.service-kubernetes-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.service-resilience-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
+.article-hero.service-fractional-architect-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
+.article-hero.service-cloud-consulting-hero { --article-hero-image: url("/assets/photos/nyc-twilight-reflections.jpg"); }
+.article-hero.service-cloud-finops-hero { --article-hero-image: url("/assets/photos/nyc-rooftop-blue-hour.jpg"); }
+.article-hero.service-cloud-migration-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyline.jpg"); }
+.article-hero.service-ha-dr-hero { --article-hero-image: url("/assets/photos/nyc-rainy-evening.jpg"); }
+.article-hero.service-cyber-assessment-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
+.article-hero.service-cloud-foundations-hero { --article-hero-image: url("/assets/photos/nyc-sunset-skyscrapers.jpg"); }
 .article-hero.insights-index-hero::before {
   background:
     linear-gradient(90deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.78) 52%, rgba(255,255,255,.62) 100%),

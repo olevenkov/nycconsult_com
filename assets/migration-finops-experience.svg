@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="690" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17213a"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="36" y1="0" x2="684" y2="0">
+      <stop stop-color="#60a5fa"/>
+      <stop offset=".5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="478" rx="28" fill="url(#panel)" stroke="#334155"/>
+  <text x="34" y="48" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.1">MIGRATION, MODERNIZATION &amp; FINOPS</text>
+  <text x="686" y="48" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="end">PLAN · MOVE · IMPROVE</text>
+  <path d="M34 68H686" stroke="#334155"/>
+  <path d="M104 146H616" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <circle cx="104" cy="146" r="22" fill="#142a49" stroke="#60a5fa" stroke-width="2"/>
+    <circle cx="274" cy="146" r="22" fill="#242044" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="444" cy="146" r="22" fill="#242044" stroke="#a78bfa" stroke-width="2"/>
+    <circle cx="614" cy="146" r="22" fill="#14352f" stroke="#4ade80" stroke-width="2"/>
+    <text x="104" y="151" fill="#bfdbfe" font-size="12" font-weight="800">01</text>
+    <text x="274" y="151" fill="#ddd6fe" font-size="12" font-weight="800">02</text>
+    <text x="444" y="151" fill="#ddd6fe" font-size="12" font-weight="800">03</text>
+    <text x="614" y="151" fill="#bbf7d0" font-size="12" font-weight="800">04</text>
+    <text x="104" y="195" fill="#eaf0ff" font-size="13" font-weight="800">Assess</text>
+    <text x="104" y="218" fill="#9fb4d5" font-size="11">Workloads and</text>
+    <text x="104" y="235" fill="#9fb4d5" font-size="11">dependencies</text>
+    <text x="274" y="195" fill="#eaf0ff" font-size="13" font-weight="800">Sequence</text>
+    <text x="274" y="218" fill="#9fb4d5" font-size="11">Waves and</text>
+    <text x="274" y="235" fill="#9fb4d5" font-size="11">cutover plan</text>
+    <text x="444" y="195" fill="#eaf0ff" font-size="13" font-weight="800">Modernize</text>
+    <text x="444" y="218" fill="#9fb4d5" font-size="11">Reusable IaC and</text>
+    <text x="444" y="235" fill="#9fb4d5" font-size="11">data enablement</text>
+    <text x="614" y="195" fill="#eaf0ff" font-size="13" font-weight="800">Operate</text>
+    <text x="614" y="218" fill="#9fb4d5" font-size="11">Handoff, ownership</text>
+    <text x="614" y="235" fill="#9fb4d5" font-size="11">and improvement</text>
+  </g>
+  <rect x="70" y="312" width="580" height="92" rx="16" fill="#111d31" stroke="#475569"/>
+  <text x="360" y="341" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" letter-spacing="1" text-anchor="middle">FINOPS THROUGHOUT THE LIFECYCLE</text>
+  <g font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="112" y="358" width="136" height="28" rx="9" fill="#142a49"/>
+    <rect x="292" y="358" width="136" height="28" rx="9" fill="#242044"/>
+    <rect x="472" y="358" width="136" height="28" rx="9" fill="#14352f"/>
+    <text x="180" y="377" fill="#bfdbfe">Visibility</text>
+    <text x="360" y="377" fill="#ddd6fe">Ownership</text>
+    <text x="540" y="377" fill="#bbf7d0">Optimization</text>
+  </g>
+</svg>

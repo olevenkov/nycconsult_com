@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="690" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17213a"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="478" rx="28" fill="url(#panel)" stroke="#334155"/>
+  <text x="34" y="48" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">REPRESENTATIVE EXPERIENCE</text>
+  <text x="686" y="48" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="end">ACROSS TEAMS &amp; TECHNOLOGIES</text>
+  <path d="M34 68H686" stroke="#334155"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="30" y="98" width="204" height="124" rx="16" fill="#111d31" stroke="#3b82f6" stroke-opacity=".7"/>
+    <rect x="258" y="98" width="204" height="124" rx="16" fill="#111d31" stroke="#8b5cf6" stroke-opacity=".7"/>
+    <rect x="486" y="98" width="204" height="124" rx="16" fill="#111d31" stroke="#22c55e" stroke-opacity=".6"/>
+    <rect x="144" y="246" width="204" height="124" rx="16" fill="#111d31" stroke="#f59e0b" stroke-opacity=".65"/>
+    <rect x="372" y="246" width="204" height="124" rx="16" fill="#111d31" stroke="#60a5fa" stroke-opacity=".65"/>
+    <circle cx="57" cy="126" r="5" fill="#60a5fa"/>
+    <circle cx="285" cy="126" r="5" fill="#a78bfa"/>
+    <circle cx="513" cy="126" r="5" fill="#4ade80"/>
+    <circle cx="171" cy="274" r="5" fill="#fbbf24"/>
+    <circle cx="399" cy="274" r="5" fill="#60a5fa"/>
+    <text x="132" y="153" fill="#eaf0ff" font-size="14" font-weight="800">Cloud foundations</text>
+    <text x="132" y="177" fill="#9fb4d5" font-size="11">Landing zones, policy,</text>
+    <text x="132" y="194" fill="#9fb4d5" font-size="11">Terraform and GitOps</text>
+    <text x="360" y="153" fill="#eaf0ff" font-size="14" font-weight="800">Kubernetes &amp; SRE</text>
+    <text x="360" y="177" fill="#9fb4d5" font-size="11">EKS, AKS, GKE,</text>
+    <text x="360" y="194" fill="#9fb4d5" font-size="11">observability and reliability</text>
+    <text x="588" y="153" fill="#eaf0ff" font-size="14" font-weight="800">DevSecOps</text>
+    <text x="588" y="177" fill="#9fb4d5" font-size="11">Pipeline security</text>
+    <text x="588" y="194" fill="#9fb4d5" font-size="11">and audit readiness</text>
+    <text x="246" y="301" fill="#eaf0ff" font-size="14" font-weight="800">Migration &amp; FinOps</text>
+    <text x="246" y="325" fill="#9fb4d5" font-size="11">Modernization, cost</text>
+    <text x="246" y="342" fill="#9fb4d5" font-size="11">visibility and ownership</text>
+    <text x="474" y="301" fill="#eaf0ff" font-size="14" font-weight="800">Digital commerce</text>
+    <text x="474" y="325" fill="#9fb4d5" font-size="11">Websites, booking, SEO</text>
+    <text x="474" y="342" fill="#9fb4d5" font-size="11">and automation</text>
+  </g>
+  <path d="M70 414H650" stroke="#334155"/>
+  <text x="360" y="443" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="middle">Examples represent different engagements, not one client deployment.</text>
+</svg>

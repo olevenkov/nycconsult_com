@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" fill="none">
+  <defs>
+    <linearGradient id="panel" x1="30" y1="20" x2="690" y2="460" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17213a"/>
+      <stop offset="1" stop-color="#0b1324"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="60" y1="0" x2="660" y2="0">
+      <stop stop-color="#60a5fa"/>
+      <stop offset=".5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="718" height="478" rx="28" fill="url(#panel)" stroke="#334155"/>
+  <text x="34" y="48" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="1.2">KUBERNETES, OBSERVABILITY &amp; SRE</text>
+  <text x="686" y="48" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="12" text-anchor="end">PLATFORM PATTERNS</text>
+  <path d="M34 68H686" stroke="#334155"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <rect x="40" y="104" width="194" height="82" rx="15" fill="#111d31" stroke="#3b82f6" stroke-opacity=".7"/>
+    <rect x="263" y="104" width="194" height="82" rx="15" fill="#111d31" stroke="#8b5cf6" stroke-opacity=".7"/>
+    <rect x="486" y="104" width="194" height="82" rx="15" fill="#111d31" stroke="#60a5fa" stroke-opacity=".65"/>
+    <circle cx="75" cy="145" r="12" fill="#3b82f6" fill-opacity=".2" stroke="#60a5fa"/>
+    <circle cx="298" cy="145" r="12" fill="#8b5cf6" fill-opacity=".2" stroke="#a78bfa"/>
+    <circle cx="521" cy="145" r="12" fill="#3b82f6" fill-opacity=".2" stroke="#60a5fa"/>
+    <text x="143" y="142" fill="#eaf0ff" font-size="16" font-weight="800">Amazon EKS</text>
+    <text x="143" y="164" fill="#9fb4d5" font-size="11">Cluster patterns</text>
+    <text x="366" y="142" fill="#eaf0ff" font-size="16" font-weight="800">Azure AKS</text>
+    <text x="366" y="164" fill="#9fb4d5" font-size="11">Cluster patterns</text>
+    <text x="589" y="142" fill="#eaf0ff" font-size="16" font-weight="800">Google GKE</text>
+    <text x="589" y="164" fill="#9fb4d5" font-size="11">Cluster patterns</text>
+  </g>
+  <path d="M137 186v32m223-32v32m223-32v32" stroke="#64748b" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M137 214c0 16 42 17 74 17h298c32 0 74-1 74-17" stroke="url(#accent)" stroke-width="2"/>
+  <rect x="48" y="240" width="624" height="76" rx="16" fill="#111d31" stroke="#475569"/>
+  <text x="360" y="266" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" letter-spacing="1" text-anchor="middle">METRICS · LOGS · ALERTS</text>
+  <text x="360" y="293" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">Prometheus · Grafana · Datadog · Azure Monitor</text>
+  <path d="M360 316v25" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="m354 334 6 8 6-8" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="83" y="350" width="554" height="68" rx="15" fill="#111d31" stroke="#22c55e" stroke-opacity=".6"/>
+  <circle cx="112" cy="384" r="6" fill="#4ade80"/>
+  <text x="376" y="380" fill="#eaf0ff" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="800" text-anchor="middle">SRE: service objectives · on-call context · incident learning</text>
+  <text x="376" y="400" fill="#9fb4d5" font-family="Inter,Arial,sans-serif" font-size="11" text-anchor="middle">Improve visibility and reduce repeat incidents.</text>
+</svg>
