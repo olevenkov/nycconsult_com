@@ -86,6 +86,17 @@
   banner.append(heading, message, privacyLink, actions);
   document.body.appendChild(banner);
 
+  const booking = document.querySelector('a[href="https://calendly.com/oleg-levenkov/15min"]');
+  if (booking) {
+    const mobile = document.createElement("a");
+    mobile.href = booking.href;
+    mobile.className = "mobile-scoping";
+    mobile.style.display = "none";
+    mobile.dataset.placement = "mobile_footer";
+    mobile.textContent = "Book a 15-minute scoping call";
+    banner.after(mobile);
+  }
+
   const footer = document.querySelector("footer .container, footer .page-container");
   if (footer) {
     if (!footer.querySelector('a[href="/privacy.html"]')) {
@@ -113,7 +124,9 @@
 
     const calendlyLink = target.closest('a[href^="https://calendly.com/"]');
     if (calendlyLink) {
-      window.gtag("event", "calendly_click", { page_path: window.location.pathname, link_text: (calendlyLink.textContent || "").trim().slice(0, 60), transport_type: "beacon" });
+      window.gtag("event", "calendly_click", { page_path: window.location.pathname, service_name: calendlyLink.dataset.service || "general",
+        placement: calendlyLink.dataset.placement || calendlyLink.closest("[id]")?.id || "navigation",
+        link_text: (calendlyLink.textContent || "").trim().slice(0, 60), transport_type: "beacon" });
       return;
     }
 

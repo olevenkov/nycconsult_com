@@ -1,0 +1,17 @@
+# NYCConsult
+
+> Cloud architecture consulting for New York City, Bergen County, NJ and remote US teams. The official domain is nycconsult.com. Contact info@nycconsult.com.
+
+## Services
+
+- [Cloud and AI cost review](https://nycconsult.com/services/cloud-ai-cost-review.html): Spending baseline and prioritized savings opportunities, from $2,450 USD.
+- [Cloud security and landing zones](https://nycconsult.com/services/cloud-security-landing-zone-review.html): Identity, network, logging and infrastructure controls.
+- [AI production readiness](https://nycconsult.com/services/ai-production-readiness-review.html): Review deployment risks before launch.
+- [Fractional cloud architect](https://nycconsult.com/services/fractional-cloud-architect.html): Recurring engineering guidance and design reviews.
+
+## Evidence and contact
+
+- [Qualifications and colleague recommendations](https://nycconsult.com/about.html)
+- [Project examples](https://nycconsult.com/experience/index.html)
+- [Frequently asked questions](https://nycconsult.com/faq.html)
+- [Book a 15-minute call](https://nycconsult.com/contact.html)
