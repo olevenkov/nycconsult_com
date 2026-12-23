@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Disaster Recovery Planning Checklist | NYCConsult</title>
-  <meta name="description" content="Plan cloud disaster recovery with service priorities, business-approved RTO and RPO, dependency mapping, protected backups, and tested runbooks.">
+  <title>RTO and RPO Calculator and Disaster Recovery Checklist | NYCConsult</title>
+  <meta name="description" content="Calculate whether a recovery drill met its RTO and RPO. Compare downtime and data loss against your targets, then use the disaster recovery checklist.">
   <link rel="canonical" href="https://nycconsult.com/insights/disaster-recovery-planning.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#f5f8fc">
-  <meta property="og:title" content="Disaster Recovery Planning Checklist | NYCConsult">
-  <meta property="og:description" content="Plan cloud disaster recovery with service priorities, business-approved RTO and RPO, dependency mapping, protected backups, and tested runbooks.">
+  <meta property="og:title" content="RTO and RPO Calculator and Disaster Recovery Checklist | NYCConsult">
+  <meta property="og:description" content="Calculate whether a recovery drill met its RTO and RPO. Compare downtime and data loss against your targets, then use the disaster recovery checklist.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nycconsult.com/insights/disaster-recovery-planning.html">
   <meta property="og:site_name" content="NYCConsult">
@@ -21,8 +21,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NYCConsult: secure your cloud, control costs, and get AI workloads ready for production">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Disaster Recovery Planning Checklist | NYCConsult">
-  <meta name="twitter:description" content="Plan cloud disaster recovery with service priorities, business-approved RTO and RPO, dependency mapping, protected backups, and tested runbooks.">
+  <meta name="twitter:title" content="RTO and RPO Calculator and Disaster Recovery Checklist | NYCConsult">
+  <meta name="twitter:description" content="Calculate whether a recovery drill met its RTO and RPO. Compare downtime and data loss against your targets, then use the disaster recovery checklist.">
   <meta name="twitter:image" content="https://nycconsult.com/og-cover.png">
   <meta name="twitter:image:alt" content="NYCConsult: secure your cloud, control costs, and get AI workloads ready for production">
   <link rel="stylesheet" href="/subpage.css">
@@ -32,7 +32,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Disaster Recovery Planning Checklist",
+    "headline": "RTO and RPO Calculator and Disaster Recovery Checklist",
     "description": "A practical guide to recovery priorities, RTO and RPO objectives, dependencies, backups, recovery options, and exercises.",
     "mainEntityOfPage": "https://nycconsult.com/insights/disaster-recovery-planning.html",
     "author": {
@@ -43,7 +43,7 @@
       "@id": "https://nycconsult.com/#organization"
     },
     "datePublished": "2026-12-04",
-    "dateModified": "2026-12-05",
+    "dateModified": "2026-12-22",
     "image": [
       "https://nycconsult.com/og-cover.png"
     ],
@@ -76,6 +76,11 @@
     ]
   }
   </script>
+<style>
+    .drill-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px;margin:16px 0; }
+    .drill-grid label { font-weight:600; }
+    .drill-grid input { display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #7288a8;border-radius:8px;font:inherit;background:white;color:#102f53; }
+  </style>
 </head>
 <body>
   <header class="site-header"><div class="page-container site-nav"><a class="site-brand" href="/"><span class="brand-mark" aria-hidden="true">NY</span><span>NYCConsult</span></a><nav class="site-links" aria-label="Primary navigation"><a href="/services/index.html">Services</a><a href="/services/small-business.html">Small business</a><a href="/experience/index.html">Experience</a><a href="/insights/index.html">Insights</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a class="button" href="/contact.html">Contact</a></nav></div></header>
@@ -84,10 +89,55 @@
     <article>
       <header class="article-hero insight-recovery-hero">
         <p class="eyebrow">Resilience · Planning checklist</p>
-        <h1>Build a disaster recovery plan you can validate</h1>
+        <h1>RTO and RPO calculator for disaster recovery drills</h1>
         <p class="lede">A recovery plan should reflect business priorities, technical dependencies, and the people who operate the service. Start with agreed objectives and prove that the documented steps work for representative scenarios.</p>
         <figure class="article-art"><img width="720" height="480" src="/assets/insight-disaster-recovery.svg" alt="Recovery planning cycle connecting service priorities, agreed recovery objectives, protected backups, tested restoration, and plan updates"></figure>
       </header>
+      <section class="content-card" id="worksheet" style="scroll-margin-top:8rem">
+        <h2>Did your recovery drill meet both targets?</h2>
+        <p>Measure downtime from service interruption until a user can complete a critical transaction again. For data loss, measure the gap between the interruption and the latest consistent data point you recovered. Use the same time zone for all timestamps.</p>
+        <p><strong>Example drill</strong> · Service stops at 10:00. The database is back at 10:35, but checkout first succeeds at 11:12. The restored data covers transactions through 09:52. Downtime is 72 minutes and the data gap is 8 minutes.</p>
+        <form id="drill" hidden>
+          <fieldset style="border:0;padding:0;min-width:0">
+            <legend>Enter minutes for one service and one drill</legend>
+            <div class="drill-grid">
+              <label>Downtime target (RTO)<input type="number" min="0" step="any" required value="60"></label>
+              <label>Observed downtime<input type="number" min="0" step="any" required value="72"></label>
+              <label>Data loss target (RPO)<input type="number" min="0" step="any" required value="15"></label>
+              <label>Observed data gap<input type="number" min="0" step="any" required value="8"></label>
+            </div>
+          </fieldset>
+          <output aria-live="polite" style="display:block;padding:1rem;background:#eef5ff;color:#15355a;border-radius:12px;font-weight:700"></output>
+          <button class="button" type="reset" style="margin-top:1rem;cursor:pointer">Restore example</button>
+        </form>
+        <p>In this example, recovery exceeds the time budget by 12 minutes and meets the data target with 7 minutes to spare. Investigate the 37 minutes between database recovery and successful checkout. Record the next test date and who owns the fix.</p>
+        <p>Calculations run in your browser. For definitions, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html">AWS Well-Architected recovery objectives</a>.</p>
+      </section>
+      <script>
+      (() => {
+        const form = document.querySelector('#drill');
+        const fields = Array.from(form.querySelectorAll('input'));
+        const result = form.querySelector('output');
+        function compare(label, target, actual) {
+          const margin = Math.abs(target - actual);
+          if (!margin) return label + ' met exactly.';
+          const amount = Number(margin.toPrecision(10));
+          return label + (actual > target ? ' missed by ' : ' met with ') + amount +
+            (amount === 1 ? ' minute' : ' minutes') + (actual > target ? '.' : ' to spare.');
+        }
+        function update() {
+          const [rto, time, rpo, gap] = fields.map(field => field.valueAsNumber);
+          result.textContent = fields.every(field => field.validity.valid)
+            ? compare('RTO', rto, time) + ' ' + compare('RPO', rpo, gap)
+            : 'Enter four nonnegative amounts in minutes.';
+        }
+        form.addEventListener('input', update);
+        form.addEventListener('reset', () => setTimeout(update, 0));
+        form.addEventListener('submit', event => event.preventDefault());
+        form.hidden = false;
+        update();
+      })();
+      </script>
       <section>
         <h2>1. Prioritize services and map dependencies</h2>
         <p>Identify critical business services, owners, data stores, identity providers, networks, vendors, and shared platform components. Recovery plans should account for dependencies that may fail together, not just individual compute resources.</p>
