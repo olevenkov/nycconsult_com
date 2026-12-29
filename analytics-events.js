@@ -93,7 +93,7 @@
     mobile.className = "mobile-scoping";
     mobile.style.display = "none";
     mobile.dataset.placement = "mobile_footer";
-    mobile.textContent = "Book a 15-minute scoping call";
+    mobile.textContent = "Book a 15-minute call";
     banner.after(mobile);
   }
 

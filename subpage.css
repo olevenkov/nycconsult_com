@@ -41,6 +41,8 @@ a:hover { color: var(--page-blue); }
 .site-links a:hover, .site-links a[aria-current] { color: var(--page-text); }
 .site-links a[aria-current] { box-shadow: inset 0 -2px var(--page-blue); }
 .site-menu { display: none; }
+.site-call { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--page-text); border-radius: 8px; color: var(--page-text); font: 700 15px/1.3 Inter, system-ui, sans-serif; text-decoration: none; white-space: nowrap; }
+.call-word { display: none; }
 .site-menu summary { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--page-border); border-radius: 8px; font-size: 15px; font-weight: 700; list-style: none; cursor: pointer; }
 .site-menu summary::-webkit-details-marker { display: none; }
 .site-menu nav { position: absolute; top: 100%; right: 0; left: 0; display: grid; max-height: calc(100vh - 70px); overflow: auto; padding: 0 24px 12px; border-bottom: 1px solid var(--page-border); background: var(--page-card); }
@@ -105,6 +107,9 @@ li + li { margin-top: 8px; }
 .article-hero :focus-visible { outline-color: var(--page-window); }
 .article-art { grid-column: 2; grid-row: 1 / 5; width: 100%; margin: 0; align-self: center; }
 .article-art img { display: block; width: 100%; height: auto; border-radius: 3.9% / 5.8%; box-shadow: 0 24px 60px rgba(3,10,24,.4); }
+.page-container > article figure > img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.page-container > article figure:not(.article-art) { margin: 0; }
+.page-container > article figcaption { margin-top: 10px; color: var(--page-muted); font-size: 13px; }
 .lede { max-width: 780px; margin: 0; color: var(--page-muted); font-size: 18px; }
 
 .article-hero.engagement-index-hero { --article-hero-image: url("/assets/photos/nyc-midtown-dusk.jpg"); }
@@ -227,7 +232,7 @@ li + li { margin-top: 8px; }
 }
 .consent-actions button:last-child { border-color: var(--page-blue); color: #fff; background: var(--page-blue); }
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .site-links { display: none; }
   .site-menu { display: block; }
 }
@@ -245,6 +250,8 @@ li + li { margin-top: 8px; }
   .site-nav { gap: 10px; min-height: 60px; }
   .site-brand { font-size: 17px; }
   .site-nav .site-cta { display: none; }
+  .call-word { display: inline; }
+  .call-number { display: none; }
   .site-menu nav { padding-inline: 16px; }
   .cta-row { gap: 10px; }
   .cta-row .button { width: 100%; }
@@ -279,4 +286,10 @@ a.mobile-scoping { display:none; }
     box-shadow:0 4px 18px #0b244544;
   }
   body:has(input:focus, textarea:focus, select:focus) .consent-banner[hidden] + a.mobile-scoping { display:none !important; }
+}
+
+@media (max-width: 360px) {
+  .site-nav { gap: 8px; }
+  .site-brand { gap: 8px; font-size: 15px; }
+  .site-call { padding-inline: 12px; }
 }
