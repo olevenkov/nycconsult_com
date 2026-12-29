@@ -157,7 +157,7 @@
     .topbar{ position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--line); }
     .nav{ display:flex; align-items:center; gap:24px; min-height:68px; }
     .brand{ display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; font:700 20px var(--serif); }
-    .logo{ width:34px; height:34px; display:grid; place-items:center; border-radius:6px; background:var(--ink); color:#fff; font:800 14px Inter, system-ui, sans-serif; }
+    .logo{ display:block; }
     .navlinks{ display:flex; gap:22px; }
     .navlinks a{ font-weight:600; font-size:15px; color:var(--slate); text-decoration:none; padding:8px 0; }
     .navlinks a:hover{ color:var(--ink); }
@@ -221,7 +221,7 @@
     .project h3{ margin:0 0 12px; font:400 1.4rem/1.3 var(--serif); }
     .project p{ margin:0 0 10px; }
     .project strong{ color:var(--ink); }
-    .project .tools, .rows .tools{ font-size:14px; font-weight:600; color:var(--ink); }
+    .project .tools{ font-size:14px; font-weight:600; color:var(--ink); }
     figure{ margin:0; }
     figure img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
     figcaption{ margin-top:10px; font-size:13px; color:var(--slate); }
@@ -231,14 +231,14 @@
     .group h3{ margin:0 0 8px; font:400 1.4rem/1.3 var(--serif); }
     .group > div > p{ margin:0; }
     .rows{ list-style:none; margin:0; padding:0; }
-    .rows li{ margin:0; padding:16px 0; border-bottom:1px solid var(--line); }
+    .rows li{ margin:0; padding:12px 0; border-bottom:1px solid var(--line); }
     .rows li:first-child{ padding-top:0; }
     .rows li:last-child{ border-bottom:0; padding-bottom:0; }
-    .rows h3, .rows h4{ margin:0 0 4px; font:700 1rem/1.4 Inter, system-ui, sans-serif; }
-    .rows p{ margin:0; font-size:15px; }
-    .rows h3 a, .rows h4 a, .plain h3 a{ color:var(--ink); text-decoration:underline; text-decoration-color:#9db1cc; text-underline-offset:4px; }
-    .rows h3 a:hover, .rows h4 a:hover, .plain h3 a:hover{ color:var(--blue); text-decoration-color:currentColor; }
-    .subhead{ margin:56px 0 24px; font:400 1.4rem/1.3 var(--serif); }
+    .rows h4{ margin:0 0 4px; font:700 1rem/1.4 Inter, system-ui, sans-serif; }
+    .rows h4 a, .plain h3 a{ color:var(--ink); text-decoration:underline; text-decoration-color:#9db1cc; text-underline-offset:4px; }
+    .rows h4 a:hover, .plain h3 a:hover{ color:var(--blue); text-decoration-color:currentColor; }
+    .aside{ margin:32px 0 0; padding-top:24px; border-top:1px solid var(--line); }
+    .aside a{ text-decoration:underline; text-underline-offset:4px; }
 
     .steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); counter-reset:step; }
     .steps li{ margin:0; counter-increment:step; border-top:2px solid var(--ink); padding:20px 24px 0 0; }
@@ -246,8 +246,9 @@
     .plain h3{ margin:0 0 6px; font-size:1rem; }
     .plain p{ margin:0; font-size:15px; }
     .three{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px; }
-    .industries{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:28px 32px; }
-    .industries li{ margin:0; border-top:1px solid var(--line); padding-top:16px; }
+    .industries{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px 32px; }
+    .industries li{ margin:0; border-top:1px solid var(--line); padding-top:12px; font-weight:700; }
+    .industries a{ text-decoration:underline; text-decoration-color:#9db1cc; text-underline-offset:4px; }
 
     .faq{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:40px; }
     .faq details{ border:0; border-bottom:1px solid var(--line); border-radius:0; padding:18px 0; margin:0; background:none; }
@@ -302,30 +303,6 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How can I verify that I’m talking to NYCConsult?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "NYCConsult provides technology consulting in New York City, Bergen County and remotely across the US. Our website is nycconsult.com and our project inbox is info@nycconsult.com. We have no affiliation with similarly named immigration, medical or shipping consultancies."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I choose a fractional cloud architect for a HIPAA workload in NYC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ask the architect to walk through where patient data flows, who can access it, how access is logged and how recovery is tested. Request a sample risk register and agree on who owns each fix. NYCConsult can review these decisions with your engineering and security leads. Use a redacted diagram for the first call."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "When should we choose a project review over a fractional cloud architect?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Choose a focused review for one decision, such as whether a landing zone is ready for production. Choose a fractional architect when your team needs recurring design reviews, roadmap decisions and implementation guidance across releases."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "How much does a cloud cost review cost?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -342,42 +319,18 @@
     },
     {
       "@type": "Question",
-      "name": "What kind of company is NYCConsult?",
+      "name": "When should we choose a project review over a fractional cloud architect?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NYCConsult is a technology consulting company with more than 20 years in business. We work through a team of specialists across cloud architecture, platform engineering, DevSecOps, Kubernetes, security, compliance, observability, automation, data, and cloud optimization. Engagements are staffed based on the scope, timeline, and technologies involved."
+        "text": "Choose a focused review for one decision, such as whether a landing zone is ready for production. Choose a fractional architect when your team needs recurring design reviews, roadmap decisions and implementation guidance across releases."
       }
     },
     {
       "@type": "Question",
-      "name": "What cloud platforms does NYCConsult support?",
+      "name": "How can I verify that I’m talking to NYCConsult?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "NYCConsult supports AWS, Microsoft Azure, and Google Cloud Platform (GCP), including cloud architecture, landing zones, migration, Kubernetes, security, and cost optimization."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can NYCConsult help plan or deliver a cloud migration?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. NYCConsult can assess workloads, define a migration roadmap, design secure cloud foundations, and support migration and modernization across AWS, Azure, and Google Cloud."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What does a cybersecurity assessment and penetration test include?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A cybersecurity assessment reviews the agreed environment, security controls, and risk areas. Any penetration test is authorized in writing and limited to an agreed scope. Deliverables include prioritized findings and remediation recommendations; testing is not a certification or guarantee that every vulnerability will be found."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can NYCConsult help with high availability and disaster recovery?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Planning can cover recovery requirements, RTO and RPO objectives, backup and restore, failover architecture, runbooks, and recovery exercises, tailored to service criticality, risk, and cost."
+        "text": "NYCConsult provides technology consulting in New York City, Bergen County and remotely across the US. Our website is nycconsult.com and our project inbox is info@nycconsult.com. We have no affiliation with similarly named immigration, medical or shipping consultancies."
       }
     }
   ]
@@ -389,7 +342,7 @@
   <div class="topbar">
     <div class="wrap">
       <div class="nav">
-        <a class="brand" href="#top" aria-label="NYCConsult home"><span class="logo">NY</span><span>NYCConsult</span></a>
+        <a class="brand" href="#top" aria-label="NYCConsult home"><img class="logo" src="/brand-icon.svg" alt="" width="34" height="34"><span>NYCConsult</span></a>
         <nav class="navlinks" aria-label="Primary navigation">
           <a href="#services">Services</a>
           <a href="/services/small-business.html">Small business</a>
@@ -404,14 +357,11 @@
       <div class="menuPanel" id="mobileMenu">
         <nav class="mobileNav" aria-label="Mobile navigation">
           <a href="#services">Services</a>
-          <a href="#industries">Industries</a>
-          <a href="#approach">Approach</a>
           <a href="/services/small-business.html">Small business</a>
-          <a href="/about.html">About</a>
           <a href="#work">Experience</a>
           <a href="#insights">Insights</a>
           <a href="#faq">FAQ</a>
-          <a href="/contact.html">Contact</a>
+          <a href="/about.html">About</a>
           <a href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a>
         </nav>
       </div>
@@ -434,7 +384,7 @@
               <summary>Secure or migrate a regulated cloud environment</summary>
               <div class="answer">
                 <p>A review of identity, networking, logging, and infrastructure-as-code controls, with risk-ranked findings and an implementation roadmap.</p>
-                <p class="price">Scoped after a short call</p>
+                <p class="price">Review scoped after a short call. Landing zone design from $3,500 USD.</p>
                 <div class="links"><a href="/services/cloud-security-landing-zone-review.html">Cloud Security &amp; Landing Zone Review</a><a href="/services/cloud-migration.html">Cloud migration</a><a href="https://calendly.com/oleg-levenkov/15min" data-service="cloud-security-landing-zone-review" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a></div>
               </div>
             </details>
@@ -458,7 +408,7 @@
               <summary>Improve platform reliability and delivery</summary>
               <div class="answer">
                 <p>Kubernetes, CI/CD, incident readiness, backup and recovery testing, and platform engineering. Your team receives documented runbooks, agreed recovery expectations, and reusable delivery templates.</p>
-                
+                <p class="price">Resilience work from $3,500 USD. Platform engineering from $8,400 USD.</p>
                 <div class="links"><a href="/services/platform-engineering.html">Platform engineering</a><a href="/services/resilience.html">Resilience</a><a href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a></div>
               </div>
             </details>
@@ -481,6 +431,7 @@
       <div class="wrap">
         <div class="intro"><h2>Recent work</h2><p>Client details are confidential, so these describe the environment and the work rather than naming organizations.</p></div>
         <div class="split">
+          <div>
           <article class="project">
             <h3><a href="/experience/cloud-architecture-secure-cicd.html">Consistent access controls across AWS and Azure</a></h3>
             <p>Teams needed consistent access and encryption rules as they added cloud environments.</p>
@@ -493,23 +444,13 @@
             <p>We built security checks into delivery pipelines and mapped the work to SOC 2, PCI, HIPAA and OCC guidance.</p>
             <p><strong>Result:</strong> engineers could see failed checks during delivery and address them before release.</p>
           </article>
-        </div>
-        <div id="case-studies">
-          <h3 class="subhead">How we structure a secure cloud foundation</h3>
-          <div class="split">
+          </div>
             <figure>
               <img loading="lazy" width="720" height="480" src="/assets/landing-zone-reference.svg" alt="Illustrative reference landing zone with management, security, and shared-services accounts above production, non-production, and sandbox accounts, with guardrails across all accounts">
               <figcaption>Illustrative reference architecture, not a specific client. <a href="/experience/cloud-architecture-secure-cicd.html">Read the landing-zone case study</a>.</figcaption>
             </figure>
-            <ul class="rows">
-            <li><h4><a href="/experience/cloud-architecture-secure-cicd.html">Cloud architecture, landing zones and secure CI/CD</a></h4><p>Secure landing zones and policy-enforced cloud foundations across AWS and Azure.</p><p class="tools">Terraform, Vault, AWS SCPs, IAM, KMS, GitOps</p></li>
-            <li><h4><a href="/experience/kubernetes-observability-sre.html">Kubernetes, observability and site reliability</a></h4><p>EKS, AKS, and GKE platform patterns with SRE practices focused on uptime, incident reduction, and visibility.</p><p class="tools">Prometheus, Grafana, Datadog, Azure Monitor</p></li>
-            <li><h4><a href="/experience/devsecops-compliance-audit-readiness.html">DevSecOps, compliance and audit readiness</a></h4><p>Security controls built into delivery pipelines, with guidance on SOC 2, PCI, HIPAA, and OCC-aligned practices.</p><p class="tools">SonarQube, OWASP ZAP, Snyk, Checkov, Prisma Cloud, Aqua Security</p></li>
-            <li><h4><a href="/experience/migration-modernization-finops.html">Cloud migration, modernization, data and FinOps</a></h4><p>Migrations, infrastructure modernization, and cost optimization across publishing, SaaS, finance, and healthcare-related workloads.</p></li>
-            </ul>
-          </div>
-          <div class="links"><a href="/experience/index.html">Browse all experience</a></div>
         </div>
+        <div class="links"><a href="/experience/kubernetes-observability-sre.html">Kubernetes and site reliability</a><a href="/experience/migration-modernization-finops.html">Migration and FinOps</a><a href="/experience/index.html">Browse all experience</a></div>
       </div>
     </section>
 
@@ -523,11 +464,11 @@
         <div class="group">
           <div><h3><a href="/services/cloud-foundations.html">Cloud &amp; platform engineering</a></h3><p>Build a secure foundation, modernize workloads, and make delivery repeatable.</p></div>
           <ul class="rows">
-            <li><h4><a href="/services/cloud-consulting.html">Cloud Foundations &amp; Landing Zones</a></h4><p>Plan secure, scalable baselines across AWS, Azure, and Google Cloud.</p></li>
-            <li><h4><a href="/services/cloud-migration.html">Cloud Migration &amp; Modernization</a></h4><p>Move or modernize workloads with a clear plan and controlled cutovers.</p></li>
-            <li><h4><a href="/services/platform-engineering.html">Platform Engineering</a></h4><p>Help teams ship through supported, secure, self-service workflows.</p></li>
-            <li><h4><a href="/services/kubernetes-consulting.html">Kubernetes &amp; Runtime Modernization</a></h4><p>Improve the security and operation of EKS, AKS, and GKE platforms.</p></li>
-            <li><h4><a href="/services/fractional-cloud-architect.html">Fractional Cloud Architect</a></h4><p>A defined monthly allocation for architecture reviews, roadmap decisions, and engineering guidance.</p></li>
+            <li><h4><a href="/services/cloud-consulting.html">Cloud Foundations &amp; Landing Zones</a></h4></li>
+            <li><h4><a href="/services/cloud-migration.html">Cloud Migration &amp; Modernization</a></h4></li>
+            <li><h4><a href="/services/platform-engineering.html">Platform Engineering</a></h4></li>
+            <li><h4><a href="/services/kubernetes-consulting.html">Kubernetes &amp; Runtime Modernization</a></h4></li>
+            <li><h4><a href="/services/fractional-cloud-architect.html">Fractional Cloud Architect</a></h4></li>
           </ul>
         </div>
         <div class="group">
@@ -537,35 +478,18 @@
             <div class="links"><a href="/services/security.html">Security</a><a href="/services/resilience.html">Resilience</a><a href="/services/cost-and-growth.html">Cost &amp; growth</a></div>
           </div>
           <ul class="rows">
-            <li><h4><a href="/services/devsecops-compliance.html">DevSecOps &amp; Compliance Readiness</a></h4><p>Integrate practical security checks and evidence into delivery workflows.</p></li>
-            <li><h4><a href="/services/cybersecurity-assessment.html">Cybersecurity Assessment &amp; Penetration Testing</a></h4><p>Risk-ranked findings, with written authorization and scope for any penetration test.</p></li>
-            <li><h4><a href="/services/high-availability-disaster-recovery.html">High Availability &amp; Disaster Recovery</a></h4><p>Recovery time and point objectives, backup, failover, and recovery exercises.</p></li>
-            <li><h4><a href="/services/cloud-finops.html">Cloud FinOps &amp; Cost Optimization</a></h4><p>Make cloud costs visible, explainable, and actionable.</p></li>
+            <li><h4><a href="/services/devsecops-compliance.html">DevSecOps &amp; Compliance Readiness</a></h4></li>
+            <li><h4><a href="/services/cybersecurity-assessment.html">Cybersecurity Assessment &amp; Penetration Testing</a></h4></li>
+            <li><h4><a href="/services/high-availability-disaster-recovery.html">High Availability &amp; Disaster Recovery</a></h4></li>
+            <li><h4><a href="/services/cloud-finops.html">Cloud FinOps &amp; Cost Optimization</a></h4></li>
           </ul>
         </div>
-        <div class="actions"><a class="btn" href="/services/index.html">See all services</a></div>
+        <div class="links"><a href="/services/index.html">See all services</a><a href="/engagement/index.html">Ways to work together</a></div>
+        <p id="small-business" class="aside">Run a small business? Websites, online stores and ad account security are on the <a href="/services/small-business.html">small-business page</a>.</p>
       </div>
     </section>
 
-    <section id="small-business" class="band">
-      <div class="wrap split">
-        <div>
-          <h2>For small businesses</h2>
-          <p>Websites and online stores, inventory connections, website care plans, and email and ad account security, within a clearly agreed scope.</p>
-          <p>A website and online store starts at $3,500 USD. An ad account security review starts at $350 USD.</p>
-          <div class="actions"><a class="btn primary" href="/services/small-business.html">See small-business services</a></div>
-          <div class="links"><a href="/services/small-business-digital-commerce.html">What each package includes</a></div>
-        </div>
-        <article class="project">
-          <h3><a href="/experience/lakefront-pocono-rentals.html">Lakefront Pocono Rentals: website and direct booking</a></h3>
-          <p>Website design and digital growth work for <a href="https://lakefrontpoconorentals.com" target="_blank" rel="noreferrer">Lakefront Pocono Rentals</a>, a vacation-rental business in East Stroudsburg, Pennsylvania.</p>
-          <p>Guests can compare two homes side by side and reach either property’s dates and pricing in one click from the comparison table.</p>
-          <p class="tools">Website design, SEO, AI automation, AWS</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="approach" class="band tint">
+    <section id="approach" class="band">
       <div class="wrap">
         <div class="intro"><h2>How we work</h2><p>A practical delivery model refined over more than 20 years of consulting, architecture, engineering, operations, migrations, and compliance-focused delivery.</p></div>
         <ol class="steps plain">
@@ -575,35 +499,26 @@
           <li><h3><a href="/approach/prepare-for-operations.html">Prepare for operations</a></h3><p>Document ownership, runbooks, recovery expectations, and the next improvements for your team.</p></li>
         </ol>
         <div class="links"><a href="/approach/index.html">See our full approach</a></div>
-        <div id="engagement-model">
-          <h3 class="subhead">Ways to work together</h3>
-          <div class="three plain">
-            <div><h3><a href="/engagement/assess-and-plan.html">Assess and plan</a></h3><p>Start with a bounded review, risk assessment, or roadmap. Get findings, priorities, and practical next-step options.</p></div>
-            <div><h3><a href="/engagement/defined-project.html">Deliver a defined project</a></h3><p>Agree milestones and deliverables for architecture, migration, platform engineering, security, or resilience work.</p></div>
-            <div><h3><a href="/engagement/extend-delivery-capacity.html">Extend delivery capacity</a></h3><p>Arrange ongoing advisory or engineering support, with priorities and scope reviewed with your team.</p></div>
-          </div>
-          <div class="links"><a href="/engagement/index.html">Compare all options</a></div>
-        </div>
       </div>
     </section>
 
-    <section id="industries" class="band">
+    <section id="industries" class="band tint">
       <div class="wrap">
         <div class="intro"><h2>Industries we serve</h2><p>Regulated and technology-driven organizations.</p></div>
         <ul class="industries">
-          <li class="plain"><h3><a href="/industries/fintech-financial-services.html">FinTech &amp; Financial Services</a></h3><p>Security-conscious architecture, audit trails, and reliability for critical systems.</p></li>
-          <li class="plain"><h3><a href="/industries/healthcare-life-sciences.html">Healthcare &amp; Life Sciences</a></h3><p>Privacy-aware cloud controls, data protection, and compliant platforms.</p></li>
-          <li class="plain"><h3><a href="/industries/legal-professional-services.html">Legal &amp; Professional Services</a></h3><p>Secure collaboration, governance, and risk-managed delivery workflows.</p></li>
-          <li class="plain"><h3><a href="/industries/saas-startups.html">SaaS &amp; High-Growth Startups</a></h3><p>Platform foundations that can mature as products and teams grow.</p></li>
-          <li class="plain"><h3><a href="/industries/small-business-ecommerce.html">Small Business &amp; E-commerce</a></h3><p>Websites, online stores, inventory connections, and safer ad accounts.</p></li>
-          <li class="plain"><h3><a href="/industries/data-ai-ml-platforms.html">Data &amp; AI/ML Platforms</a></h3><p>Cloud foundations for data platforms, model pipelines, and secure experimentation.</p></li>
-          <li class="plain"><h3><a href="/industries/public-sector-regulated.html">Public Sector &amp; Regulated</a></h3><p>Governance, security controls, and clear compliance documentation.</p></li>
+          <li><a href="/industries/fintech-financial-services.html">FinTech &amp; Financial Services</a></li>
+          <li><a href="/industries/healthcare-life-sciences.html">Healthcare &amp; Life Sciences</a></li>
+          <li><a href="/industries/legal-professional-services.html">Legal &amp; Professional Services</a></li>
+          <li><a href="/industries/saas-startups.html">SaaS &amp; High-Growth Startups</a></li>
+          <li><a href="/industries/small-business-ecommerce.html">Small Business &amp; E-commerce</a></li>
+          <li><a href="/industries/data-ai-ml-platforms.html">Data &amp; AI/ML Platforms</a></li>
+          <li><a href="/industries/public-sector-regulated.html">Public Sector &amp; Regulated</a></li>
         </ul>
         <div class="links"><a href="/industries/index.html">Browse all industries</a></div>
       </div>
     </section>
 
-    <section id="insights" class="band tint">
+    <section id="insights" class="band">
       <div class="wrap">
         <div class="intro"><h2>Practical guides</h2><p>Starting points for cloud migration, security, reliability, and cost management.</p></div>
         <div class="three plain">
@@ -615,35 +530,14 @@
       </div>
     </section>
 
-    <section id="faq" class="band">
+    <section id="faq" class="band tint">
       <div class="wrap faq">
         <div><h2>Questions</h2><div class="links"><a href="/faq.html">See all 16 FAQs</a></div></div>
         <div>
-<details><summary>How can I verify that I’m talking to NYCConsult?</summary><p>NYCConsult provides technology consulting in New York City, Bergen County and remotely across the US. Our website is nycconsult.com and our project inbox is info@nycconsult.com. We have no affiliation with similarly named immigration, medical or shipping consultancies.</p></details>
-<details><summary>How do I choose a fractional cloud architect for a HIPAA workload in NYC?</summary><p>Ask the architect to walk through where patient data flows, who can access it, how access is logged and how recovery is tested. Request a sample risk register and agree on who owns each fix. NYCConsult can review these decisions with your engineering and security leads. Use a redacted diagram for the first call.</p></details>
-<details><summary>When should we choose a project review over a fractional cloud architect?</summary><p>Choose a focused review for one decision, such as whether a landing zone is ready for production. Choose a fractional architect when your team needs recurring design reviews, roadmap decisions and implementation guidance across releases.</p></details>
 <details><summary>How much does a cloud cost review cost?</summary><p>The NYCConsult Cloud &amp; AI Cost Review starts at $2,450 USD. You get a spending baseline, a list of the largest cost drivers, prioritized savings opportunities and a plan for budgets and alerts.</p></details>
 <details><summary>What should I bring to a 15-minute scoping call?</summary><p>Bring one decision you need to make, your cloud provider, a target date and any constraints. A high-level description is enough. Leave out credentials, patient data and other sensitive information.</p></details>
-<details>
-        <summary>What kind of company is NYCConsult?</summary>
-        <p>NYCConsult is a technology consulting company with more than 20 years in business. We work through a team of specialists across cloud architecture, platform engineering, DevSecOps, Kubernetes, security, compliance, observability, automation, data, and cloud optimization. Engagements are staffed based on the scope, timeline, and technologies involved.</p>
-      </details>
-<details>
-        <summary>What cloud platforms does NYCConsult support?</summary>
-        <p>NYCConsult supports AWS, Microsoft Azure, and Google Cloud Platform (GCP), including cloud architecture, landing zones, migration, Kubernetes, security, and cost optimization.</p>
-      </details>
-<details>
-        <summary>Can NYCConsult help plan or deliver a cloud migration?</summary>
-        <p>Yes. NYCConsult can assess workloads, define a migration roadmap, design secure cloud foundations, and support migration and modernization across AWS, Azure, and Google Cloud.</p>
-      </details>
-<details>
-        <summary>What does a cybersecurity assessment and penetration test include?</summary>
-        <p>A cybersecurity assessment reviews the agreed environment, security controls, and risk areas. Any penetration test is authorized in writing and limited to an agreed scope. Deliverables include prioritized findings and remediation recommendations; testing is not a certification or guarantee that every vulnerability will be found.</p>
-      </details>
-<details>
-        <summary>Can NYCConsult help with high availability and disaster recovery?</summary>
-        <p>Yes. Planning can cover recovery requirements, RTO and RPO objectives, backup and restore, failover architecture, runbooks, and recovery exercises, tailored to service criticality, risk, and cost.</p>
-      </details>
+<details><summary>When should we choose a project review over a fractional cloud architect?</summary><p>Choose a focused review for one decision, such as whether a landing zone is ready for production. Choose a fractional architect when your team needs recurring design reviews, roadmap decisions and implementation guidance across releases.</p></details>
+<details><summary>How can I verify that I’m talking to NYCConsult?</summary><p>NYCConsult provides technology consulting in New York City, Bergen County and remotely across the US. Our website is nycconsult.com and our project inbox is info@nycconsult.com. We have no affiliation with similarly named immigration, medical or shipping consultancies.</p></details>
         </div>
       </div>
     </section>
@@ -663,8 +557,13 @@
       <strong>NYCConsult</strong>: cloud, platform engineering, DevSecOps and compliance.
       <nav aria-label="Footer">
         <a href="/services/index.html">Services</a>
+        <a href="/experience/index.html">Experience</a>
+        <a href="/industries/index.html">Industries</a>
+        <a href="/approach/index.html">Approach</a>
+        <a href="/insights/index.html">Insights</a>
         <a href="/about.html">About</a>
         <a href="/faq.html">FAQ</a>
+        <a href="/contact.html">Contact</a>
         <a href="/privacy.html">Privacy notice</a>
         <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">Company LinkedIn</a>
         <a href="mailto:info@nycconsult.com">info@nycconsult.com</a>
