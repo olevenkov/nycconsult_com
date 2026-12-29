@@ -19,6 +19,8 @@
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
+  <link rel="preload" href="/assets/photos/nyc-rooftop-blue-hour.jpg" as="image">
+
   <!-- Social preview -->
   <meta property="og:title" content="NYC Cloud Consulting for AWS, Azure &amp; Google Cloud | NYCConsult" />
   <meta property="og:description" content="Work directly with a senior cloud architect in NYC, Bergen County or remotely. Review security, control cloud costs or get ongoing fractional architecture support." />
@@ -132,450 +134,166 @@
 
   <style>
     :root{
-      color-scheme: light;
-      --bg: #f5f8fc;
-      --card:#ffffff;
-      --text:#11233d;
-      --muted:#52647c;
-      --brand:#1769d2;
-      --brand2:#1687d9;
-      --good:#14865d;
-      --border: rgba(19,45,77,0.14);
-      --shadow: 0 18px 48px rgba(19,45,77,0.09);
-      --radius: 18px;
-      --max: 1120px;
+      --ink:#0d1f38;
+      --blue:#1769d2;
+      --mist:#eef3f9;
+      --paper:#fff;
+      --slate:#4d5f78;
+      --line:#d3ddea;
+      --window:#f2b84b;
+      --on-ink:#d5e2f4;
+      --serif:Georgia, "Times New Roman", serif;
     }
+    html{ scroll-padding-top:84px; }
+    body{ background:var(--paper); color:var(--ink); line-height:1.6; }
+    main{ padding:0; }
+    a{ color:inherit; }
+    a:hover{ color:var(--blue); }
+    main p, main li{ color:var(--slate); }
+    .wrap{ max-width:1160px; margin:0 auto; padding:0 24px; }
+    .skip{ position:absolute; left:-9999px; }
+    .skip:focus{ left:16px; top:16px; z-index:999; padding:10px 14px; background:var(--ink); color:#fff; }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    :where(a, button, input, textarea, select, summary):focus-visible { outline: 3px solid #1769d2; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
-    body{
-      margin:0;
-      font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color: var(--text);
-      background: radial-gradient(1200px 600px at 70% -10%, rgba(22,135,217,0.12), transparent 60%),
-                  radial-gradient(1000px 600px at 10% 0%, rgba(59,130,246,0.09), transparent 55%),
-                  linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
-      line-height: 1.55;
-    }
-    a{ color: inherit; text-decoration: none; }
-    .container{ max-width: var(--max); margin:0 auto; padding: 0 20px; }
-    .topbar .container{ max-width: 1240px; }
+    .topbar{ position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--line); }
+    .nav{ display:flex; align-items:center; gap:24px; min-height:68px; }
+    .brand{ display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; font:700 20px var(--serif); }
+    .logo{ width:34px; height:34px; display:grid; place-items:center; border-radius:6px; background:var(--ink); color:#fff; font:800 14px Inter, system-ui, sans-serif; }
+    .navlinks{ display:flex; gap:22px; }
+    .navlinks a{ font-weight:600; font-size:15px; color:var(--slate); text-decoration:none; padding:8px 0; }
+    .navlinks a:hover{ color:var(--ink); }
 
-    .topbar{
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(10px);
-      background: rgba(255,255,255,0.88);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav{
-      display:flex; align-items:center; justify-content:space-between;
-      padding: 14px 0;
-      gap: 16px;
-    }
-    .brand{
-      display:flex; align-items:center; gap: 10px;
-      font-weight: 800;
-      letter-spacing: .2px;
-    }
-    .brand > span:last-child{ font-family:Georgia, "Times New Roman", serif; font-size:19px; }
-    .logo{
-      width: 38px; height: 38px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
-      box-shadow: 0 10px 30px rgba(59,130,246,0.25);
-      display:grid; place-items:center;
-      font-weight: 800;
-    }
-    .navlinks{
-      display:flex; flex-wrap: nowrap; align-items:center; justify-content:flex-end;
-      gap: 4px 6px;
-    }
-    .navlinks a{
-      color: var(--muted);
-      font-weight: 600;
-      white-space: nowrap;
-      padding: 8px 10px;
-      border-radius: 10px;
-      transition: .15s ease;
-    }
-    .navlinks a:hover{ color: var(--text); background: rgba(19,45,77,0.055); }
-    .cta{ display:flex; gap:10px; align-items:center; }
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: #fff;
-      transition: .15s ease;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .btn:hover{ transform: translateY(-1px); background: rgba(19,45,77,0.05); }
-    .btn.primary{
-      border: none;
-      color:#fff;
-      background: linear-gradient(135deg, var(--brand) 0%, var(--brand2) 100%);
-      box-shadow: 0 14px 45px rgba(59,130,246,0.22);
-    }
-    .btn.primary:hover{ filter: brightness(1.05); }
+    .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font-weight:700; font-size:15px; text-align:center; text-decoration:none; }
+    .btn:hover{ border-color:var(--blue); }
+    .btn.primary{ border-color:var(--blue); background:var(--blue); color:#fff; }
+    .btn.primary:hover{ background:#1257b0; color:#fff; }
+    .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .links{ display:flex; flex-wrap:wrap; gap:4px 24px; margin:20px 0 0; font-weight:700; }
+    .links a{ padding:6px 0; text-decoration:underline; text-underline-offset:4px; }
 
-    header.hero{
-      padding: 62px 0 40px 0;
-      position:relative;
-      isolation:isolate;
-      overflow:hidden;
-      background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
-    }
-    header.hero::after{
-      content:"";
-      position:absolute;
-      left:0; right:0; bottom:0;
-      height:110px;
-      z-index:-1;
-      pointer-events:none;
-      background:linear-gradient(to bottom, rgba(245,248,252,0), var(--bg));
-    }
-    header.hero::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      opacity:.46;
-      background-image:
-        radial-gradient(600px 360px at 85% 30%, rgba(59,130,246,.14), transparent 70%),
-        linear-gradient(rgba(37,99,235,.065) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,99,235,.065) 1px, transparent 1px);
-      background-size:auto, 48px 48px, 48px 48px;
-      mask-image:linear-gradient(to bottom, #000 0%, transparent 92%);
-    }
-    .heroGrid{
-      display:grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 22px;
-      align-items: start;
-    }
-    .kicker{
-      display:inline-flex; gap:10px; align-items:center;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.9);
-      color: var(--muted);
-      font-weight: 700;
-      width: fit-content;
-    }
-    .dot{ width: 8px; height: 8px; border-radius: 999px; background: var(--good); }
-    h1{
-      font-family:Georgia, "Times New Roman", serif;
-      margin: 16px 0 12px;
-      font-size: 44px;
-      line-height: 1.07;
-      letter-spacing: -0.6px;
-    }
-    .lead{ color: var(--muted); font-size: 18px; max-width: 60ch; margin: 0 0 18px; }
-    .heroActions{ display:flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 10px; }
-    .mini{ color: var(--muted); font-size: 13px; margin-top: 8px; }
-    .heroCard{
-      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.9));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-    .heroCard h3, .heroCard h2.cardTitle{ margin: 0 0 10px; font-family: inherit; font-weight: 700; font-size: 14px; color: var(--muted); letter-spacing: .3px; text-transform: uppercase; }
-    .heroArtwork{
-      height: 220px;
-      margin: 0 0 14px;
-      border:1px solid var(--border);
-      border-radius:16px;
-      background: url("/assets/photos/nyc-rooftop-blue-hour.jpg") center 44% / cover no-repeat;
-      box-shadow:0 14px 36px rgba(0,0,0,.18);
-    }
-    .metric{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .pill{
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #f4f8fc;
-    }
-    .pill b{ display:block; font-size: 18px; margin-bottom: 2px; }
-    .pill span{ color: var(--muted); font-size: 13px; }
-    a.pill{ color: inherit; text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
-    a.pill:hover{ border-color: rgba(37,99,235,0.35); transform: translateY(-1px); }
-
-    .trust{ padding: 12px 0 26px; }
-    .trustRow{
-      display:flex; flex-wrap: wrap; gap: 10px;
-      align-items:center; justify-content: space-between;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.86);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-    }
-    .trustRow .left{ font-weight: 700; color: var(--muted); }
-    .badges{ display:flex; flex-wrap:wrap; gap: 8px; justify-content:flex-end; }
-    .badge{
-      border: 1px solid var(--border);
-      background: #f8fbff;
-      padding: 7px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    a.badge{ text-decoration: none; transition: border-color .15s ease, color .15s ease; }
-    a.badge:hover{ color: var(--text); border-color: rgba(37,99,235,0.35); }
-    .workFigure{ margin:0 0 12px; }
-    .workFigure img{ display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--border); }
-    .needLinks{ display:flex; flex-wrap:wrap; gap:6px 16px; margin:12px 0 0; font-weight:700; }
-    .offerPrice{ margin:12px 0 0; font-weight:700; color:var(--brand); }
-    .grid.grid2{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (max-width: 760px){ .grid.grid2{ grid-template-columns: 1fr; } }
-    .proofRow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; max-width:640px; }
-
-    section{ padding: 54px 0; }
-    .photo-section{ position:relative; isolation:isolate; }
-    .photo-section::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      background-position:center;
-      background-size:cover;
-      -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 110px, #000 calc(100% - 110px), transparent 100%);
-      mask-image:linear-gradient(to bottom, transparent 0, #000 110px, #000 calc(100% - 110px), transparent 100%);
-    }
-    .photo-section--twilight::before{
-      background-image:linear-gradient(rgba(248,251,255,.8), rgba(248,251,255,.8)), url("/assets/photos/nyc-twilight-reflections.jpg");
-    }
-    .photo-section--sunset::before{
-      background-image:linear-gradient(rgba(248,251,255,.8), rgba(248,251,255,.8)), url("/assets/photos/nyc-sunset-skyscrapers.jpg");
-    }
-    .photo-section--skyline::before{
-      background-image:linear-gradient(rgba(248,251,255,.8), rgba(248,251,255,.8)), url("/assets/photos/nyc-sunset-skyline.jpg");
-    }
-    .sectionHead{ display:flex; align-items:flex-end; justify-content:space-between; gap: 18px; margin-bottom: 18px; }
-    .sectionHead h2{ margin: 0; font-family:Georgia, "Times New Roman", serif; font-size: 30px; letter-spacing: -0.3px; }
-    .sectionHead p{ margin: 0; color: var(--muted); max-width: 66ch; }
-    .sectionEyebrow{ margin:0 0 5px !important; color:var(--brand) !important; font-size:11px !important; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
-
-    .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .card{
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 14px 36px rgba(19,45,77,0.07);
-      transition: transform .15s ease, border-color .15s ease, background .15s ease;
-    }
-    .card:hover{ transform: translateY(-2px); border-color: rgba(37,99,235,0.28); background: #fff; }
-    .card h3, .card h4{ margin: 0 0 8px; font-size: 16px; }
-    .card h3 a, .card h4 a{ text-decoration: underline; text-decoration-color: rgba(19,45,77,0.25); text-underline-offset: 3px; }
-    .card h3 a:hover, .card h4 a:hover{ color: #1456a8; text-decoration-color: currentColor; }
-    .card p{ margin: 0; color: var(--muted); font-size: 14px; }
-    .card ul{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
-    .card li{ margin: 6px 0; }
-    .service-group-heading{
-      grid-column: 1 / -1;
-      display:flex;
-      align-items:center;
-      gap:14px;
-      margin-top: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .service-group-icon{
-      width:42px;
-      height:42px;
-      flex:0 0 42px;
-      display:grid;
-      place-items:center;
-      border:1px solid rgba(147,197,253,.22);
-      border-radius:14px;
-      background:linear-gradient(145deg, rgba(59,130,246,.17), rgba(139,92,246,.12));
-      color:#1d5eaa;
-    }
-    .service-group-icon svg{ width:22px; height:22px; stroke:currentColor; stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; }
-    .service-group-heading h3{ margin: 0 0 4px; font-size: 19px; letter-spacing: -.2px; }
-    .service-group-heading p{ margin: 0; color: var(--muted); font-size: 14px; }
-    .service-card h4{ display:flex; align-items:flex-start; gap:10px; font-size: 16px; }
-    .service-card h4 a{ flex:1; }
-    .service-icon{ width:28px; height:28px; flex:0 0 28px; display:grid; place-items:center; border-radius:9px; color:#1769d2; background:#eff6ff; border:1px solid rgba(37,99,235,.16); }
-    .service-icon svg{ width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-    .service-feature{ grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; align-items: start; }
-    .service-feature h4{ grid-column: 1 / -1; }
-    .service-feature p{ align-self: center; }
-    .service-feature ul{ margin-top: 0; }
-
-    .steps{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .step{
-      display:flex; gap: 12px;
-      align-items:flex-start;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-    .step .num{
-      width: 34px; height: 34px;
-      border-radius: 12px;
-      display:grid; place-items:center;
-      font-weight: 800;
-      background: rgba(59,130,246,0.16);
-      border: 1px solid rgba(59,130,246,0.35);
-    }
-    .step h3{ margin: 0 0 6px; font-size: 15px; }
-    .step p{ margin: 0; color: var(--muted); font-size: 14px; }
-
-    .cases{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .tagRow{ display:flex; flex-wrap:wrap; gap: 8px; margin-top: 12px; }
-    .tag{
-      font-size: 12px; font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: #f3f7fc;
-    }
-    .result{
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(34,197,94,0.25);
-      background: rgba(34,197,94,0.06);
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .quotes{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .who{ margin-top: 10px; font-weight: 800; }
-    .who span{ display:block; font-weight: 600; color: var(--muted); font-size: 13px; margin-top: 2px; }
-
-    details{
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      background: #fff;
-    }
-    details + details{ margin-top: 10px; }
-    summary{ cursor: pointer; font-weight: 800; list-style: none; }
-    summary::-webkit-details-marker{ display:none; }
-    details p{ margin: 10px 0 0; color: var(--muted); }
-
-    .contact{ display:grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
-    .form{ display:grid; gap: 10px; }
-    input, textarea{
-      width: 100%;
-      padding: 12px 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      outline: none;
-    }
-    textarea{ min-height: 130px; resize: vertical; }
-    input::placeholder, textarea::placeholder{ color: #64748b; }
-    .fineprint{ color: var(--muted); font-size: 12px; margin-top: 8px; }
-
-    .notice{
-      display:none;
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .notice.ok{ border-color: rgba(34,197,94,0.30); background: rgba(34,197,94,0.06); }
-    .notice.err{ border-color: rgba(239,68,68,0.30); background: rgba(239,68,68,0.06); }
-
-    footer{ padding: 28px 0 44px; border-top: 1px solid var(--border); color: var(--muted); }
-    .footerRow{ display:flex; flex-wrap:wrap; gap: 12px; align-items:center; justify-content:space-between; }
-    .footerRow a{ text-decoration: underline; text-decoration-color: rgba(19,45,77,0.25); }
-
-    @media (max-width: 980px){
-      .heroGrid{ grid-template-columns: 1fr; }
-      .grid{ grid-template-columns: 1fr 1fr; }
-      .quotes{ grid-template-columns: 1fr 1fr; }
-      .cases{ grid-template-columns: 1fr; }
-      .service-feature{ grid-column: 1 / -1; }
-      .contact{ grid-template-columns: 1fr; }
-    }
-
-    .menuToggle{
-      display:none;
-      width:44px; height:44px;
-      border-radius:12px;
-      border:1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size:20px;
-      align-items:center; justify-content:center;
-      cursor:pointer;
-    }
-    .menuPanel{ display:none; padding: 0 0 14px; }
+    .menuToggle{ display:none; width:44px; height:44px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font-size:20px; cursor:pointer; }
+    .menuPanel{ display:none; padding:0 0 16px; }
     .menuPanel.open{ display:block; }
-    .mobileNav{ display:grid; gap:10px; padding-top:8px; }
-    .mobileNav a{
-      padding:12px 14px;
-      border-radius:12px;
-      border:1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      font-weight:700;
-    }
+    .mobileNav{ display:grid; }
+    .mobileNav a{ padding:12px 0; border-top:1px solid var(--line); font-weight:600; text-decoration:none; }
 
-    @media (max-width: 980px){
-      .cta{ flex-wrap: wrap; justify-content:flex-end; }
-      .heroActions .btn{ flex: 1 1 220px; }
-      .metric{ grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 1200px){
+    .hero{ color:#fff; background:var(--ink) url("/assets/photos/nyc-rooftop-blue-hour.jpg") center 62% / cover no-repeat; position:relative; isolation:isolate; }
+    .hero::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(9,23,45,.9) 0%, rgba(9,23,45,.68) 48%, rgba(9,23,45,.18) 100%); }
+    .heroGrid{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:56px; align-items:center; padding-top:72px; padding-bottom:72px; }
+    .hero h1{ margin:0 0 24px; max-width:none; font:400 clamp(2.25rem, 4.6vw, 3.5rem)/1.12 var(--serif); letter-spacing:-.01em; }
+    .hero .lead{ margin:0; max-width:52ch; font-size:18px; color:var(--on-ink); }
+    .hero .where{ margin:20px 0 0; font-size:14px; color:var(--on-ink); }
+    .hero .btn:not(.primary){ background:transparent; color:#fff; border-color:rgba(255,255,255,.5); }
+    .hero :focus-visible{ outline-color:var(--window); }
+
+    .chooser{ background:var(--paper); color:var(--ink); border-radius:10px; padding:28px 28px 20px; box-shadow:0 30px 70px rgba(3,10,24,.45); }
+    .chooser h2{ margin:0 0 12px; font:400 1.5rem/1.25 var(--serif); }
+    .chooser details{ border:0; border-top:1px solid var(--line); border-radius:0; padding:0; margin:0; background:none; }
+    .chooser summary{ position:relative; padding:15px 32px 15px 16px; font-weight:700; border-left:3px solid transparent; }
+    .chooser summary::after{ content:"+"; position:absolute; right:4px; top:13px; font-size:20px; font-weight:400; color:var(--slate); }
+    .chooser details[open] summary{ border-left-color:var(--window); }
+    .chooser details[open] summary::after{ content:"\2212"; }
+    .answer{ padding:0 0 18px 19px; }
+    .answer p{ margin:0 0 10px; font-size:15px; }
+    .chooser .price{ font-weight:700; color:var(--ink); }
+    .answer .links{ margin:0; font-size:15px; }
+    .answer .links a{ color:var(--blue); }
+    .answer .links a:last-child{ flex-basis:100%; margin-top:6px; }
+    .chooser .ongoing{ margin:0; padding-top:14px; border-top:1px solid var(--line); font-size:14px; }
+    .chooser .ongoing a{ color:var(--blue); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+    .chooser :focus-visible{ outline-color:var(--blue); }
+
+    .proof{ border-bottom:1px solid var(--line); background:var(--mist); }
+    .proof .wrap{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)) minmax(0,1.3fr); gap:24px; padding-top:28px; padding-bottom:28px; }
+    .proof h3{ margin:0 0 4px; font-size:15px; }
+    .proof p{ margin:0; font-size:14px; }
+    .proof a{ text-decoration:underline; text-underline-offset:3px; }
+
+    .band{ padding:88px 0; }
+    .band.tint{ background:var(--mist); }
+    .intro{ max-width:64ch; margin-bottom:40px; }
+    .band h2{ margin:0 0 12px; font:400 clamp(1.75rem, 3.2vw, 2.25rem)/1.2 var(--serif); }
+    .intro p{ margin:0; font-size:17px; }
+    .intro p + p{ margin-top:10px; font-size:14px; }
+    .intro a{ text-decoration:underline; text-underline-offset:3px; }
+
+    .split{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; }
+    .project{ padding:28px 0; border-top:2px solid var(--ink); }
+    .project h3{ margin:0 0 12px; font:400 1.4rem/1.3 var(--serif); }
+    .project p{ margin:0 0 10px; }
+    .project strong{ color:var(--ink); }
+    .project .tools, .rows .tools{ font-size:14px; font-weight:600; color:var(--ink); }
+    figure{ margin:0; }
+    figure img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
+    figcaption{ margin-top:10px; font-size:13px; color:var(--slate); }
+    figcaption a{ text-decoration:underline; }
+
+    .group{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:40px; padding:36px 0; border-top:2px solid var(--ink); }
+    .group h3{ margin:0 0 8px; font:400 1.4rem/1.3 var(--serif); }
+    .group > div > p{ margin:0; }
+    .rows{ list-style:none; margin:0; padding:0; }
+    .rows li{ margin:0; padding:16px 0; border-bottom:1px solid var(--line); }
+    .rows li:first-child{ padding-top:0; }
+    .rows li:last-child{ border-bottom:0; padding-bottom:0; }
+    .rows h3, .rows h4{ margin:0 0 4px; font:700 1rem/1.4 Inter, system-ui, sans-serif; }
+    .rows p{ margin:0; font-size:15px; }
+    .rows h3 a, .rows h4 a, .plain h3 a{ color:var(--ink); text-decoration:underline; text-decoration-color:#9db1cc; text-underline-offset:4px; }
+    .rows h3 a:hover, .rows h4 a:hover, .plain h3 a:hover{ color:var(--blue); text-decoration-color:currentColor; }
+    .subhead{ margin:56px 0 24px; font:400 1.4rem/1.3 var(--serif); }
+
+    .steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); counter-reset:step; }
+    .steps li{ margin:0; counter-increment:step; border-top:2px solid var(--ink); padding:20px 24px 0 0; }
+    .steps li::before{ content:counter(step); display:block; font:400 2.25rem/1 var(--serif); color:var(--blue); margin-bottom:12px; }
+    .plain h3{ margin:0 0 6px; font-size:1rem; }
+    .plain p{ margin:0; font-size:15px; }
+    .three{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px; }
+    .industries{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:28px 32px; }
+    .industries li{ margin:0; border-top:1px solid var(--line); padding-top:16px; }
+
+    .faq{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:40px; }
+    .faq details{ border:0; border-bottom:1px solid var(--line); border-radius:0; padding:18px 0; margin:0; background:none; }
+    .faq details:first-child{ padding-top:0; }
+    .faq summary{ cursor:pointer; position:relative; padding-right:32px; font-weight:700; list-style:none; }
+    .faq summary::after{ content:"+"; position:absolute; right:4px; top:0; font-size:20px; font-weight:400; }
+    .faq details[open] summary::after{ content:"\2212"; }
+    .faq details p{ margin:12px 0 0; max-width:70ch; }
+    summary{ cursor:pointer; list-style:none; }
+    summary::-webkit-details-marker{ display:none; }
+
+    .contact{ background:var(--ink); color:#fff; }
+    .contact p{ color:var(--on-ink); max-width:62ch; }
+    .contact .btn:not(.primary){ background:transparent; color:#fff; border-color:rgba(255,255,255,.5); }
+    .contact :focus-visible{ outline-color:var(--window); }
+
+    footer{ padding:36px 0 48px; border-top:1px solid var(--line); color:var(--slate); font-size:14px; }
+    footer .container{ max-width:1160px; margin:0 auto; padding:0 24px; }
+    footer nav{ display:flex; flex-wrap:wrap; gap:8px 24px; margin:12px 0; }
+    footer a{ text-decoration:underline; text-underline-offset:3px; }
+    footer address{ font-style:normal; margin-bottom:8px; }
+
+    @media (max-width:1024px){
       .navlinks{ display:none; }
-      .cta .btn:not(.primary){ display:none; }
-      .menuToggle{ display:inline-flex; }
+      .menuToggle{ display:inline-block; }
+      .heroGrid{ grid-template-columns:minmax(0,1fr); gap:40px; padding-top:48px; padding-bottom:48px; }
+      .hero::before{ background:rgba(9,23,45,.82); }
+      .chooser{ max-width:640px; }
+      .proof .wrap, .industries{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+      .steps{ grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:32px; }
     }
-    @media (max-width: 620px){
-      .container{ padding: 0 16px; }
-      .nav{ padding: 12px 0; }
-      .brand span:last-child{ font-size: 15px; }
-      .logo{ width: 34px; height: 34px; border-radius: 10px; }
-      h1{ font-size: 32px; line-height: 1.08; }
-      .lead{ font-size: 16px; }
-      header.hero{ padding: 34px 0 20px 0; }
-      section{ padding: 38px 0; }
-      .sectionHead{ margin-bottom: 14px; }
-      .sectionHead h2{ font-size: 24px; }
-      .grid, .quotes, .steps, .cases, .contact{ grid-template-columns: 1fr; }
-      .service-feature{ grid-column: auto; grid-template-columns: 1fr; }
-      .service-feature h4{ grid-column: auto; }
-      .service-feature ul{ margin-top: 10px; }
-      .navlinks, .cta .btn{ display:none; }
-      .menuToggle{ display:inline-flex; }
-      .cta{ margin-left:auto; }
-      .cta{ gap:8px; }
-      .btn{ padding: 11px 13px; }
-      .heroActions{ display:grid; grid-template-columns: 1fr; }
-      .heroArtwork{ height: 180px; }
-      .heroActions .btn{ width:100%; }
-      .trustRow{ padding: 12px; }
-      .badges{ justify-content:flex-start; }
-      .metric{ grid-template-columns: 1fr; }
-      input, textarea, button{ font-size:16px; }
-      .footerRow{ align-items:flex-start; }
+    @media (max-width:760px){
+      .split, .group, .faq, .three{ grid-template-columns:minmax(0,1fr); }
+      .split, .group, .faq{ gap:24px; }
+      .three{ gap:24px; }
+      .band{ padding:56px 0; }
     }
-    .offerPrice a {display:inline-block;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
-    .offerPrice a:hover {color:#163e86}
-    html {scroll-padding-top:90px}
-    @media(max-width:620px){.proofRow .badge {white-space:normal;max-width:100%}}
+    @media (max-width:620px){
+      .wrap, footer .container{ padding-left:16px; padding-right:16px; }
+      .nav{ gap:10px; min-height:60px; }
+      .brand{ font-size:17px; }
+      .nav .btn{ display:none; }
+      .chooser{ padding:20px 18px 16px; }
+      .actions .btn{ width:100%; }
+      .proof .wrap, .industries, .steps{ grid-template-columns:minmax(0,1fr); }
+    }
   </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -667,30 +385,21 @@
 </head>
 
 <body>
-  <a href="#services" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" onfocus="this.style.left='16px';this.style.top='16px';this.style.width='auto';this.style.height='auto';this.style.padding='10px 12px';this.style.borderRadius='12px';this.style.background='#111827';this.style.color='#fff';this.style.zIndex='999';">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <div class="topbar">
-    <div class="container">
+    <div class="wrap">
       <div class="nav">
-        <a class="brand" href="#top" aria-label="NYCConsult home">
-          <span class="logo">NY</span>
-          <span>NYCConsult</span>
-        </a>
-
-        <div class="navlinks" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="NYCConsult home"><span class="logo">NY</span><span>NYCConsult</span></a>
+        <nav class="navlinks" aria-label="Primary navigation">
           <a href="#services">Services</a>
-          <a href="#industries">Industries</a>
           <a href="/services/small-business.html">Small business</a>
-          <a href="/about.html">About</a>
-          <a href="#case-studies">Experience</a>
+          <a href="#work">Experience</a>
           <a href="#insights">Insights</a>
           <a href="#faq">FAQ</a>
-        </div>
-
-        <div class="cta">
-          <a class="btn" href="/contact.html">Contact</a>
-          <a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-min call</a>
-          <button class="menuToggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
-        </div>
+          <a href="/about.html">About</a>
+        </nav>
+        <a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a scoping call</a>
+        <button class="menuToggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
       </div>
       <div class="menuPanel" id="mobileMenu">
         <nav class="mobileNav" aria-label="Mobile navigation">
@@ -699,464 +408,270 @@
           <a href="#approach">Approach</a>
           <a href="/services/small-business.html">Small business</a>
           <a href="/about.html">About</a>
-          <a href="#case-studies">Experience</a>
+          <a href="#work">Experience</a>
           <a href="#insights">Insights</a>
           <a href="#faq">FAQ</a>
           <a href="/contact.html">Contact</a>
-          <a href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book via Calendly</a>
+          <a href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a>
         </nav>
       </div>
     </div>
   </div>
 
-  <header id="top" class="hero">
-    <div class="container">
-      <div class="heroGrid">
+  <main id="main">
+    <header id="top" class="hero">
+      <div class="wrap heroGrid">
         <div>
-          <div class="kicker"><span class="dot"></span> Senior cloud architecture · NYC, Bergen County &amp; remote</div>
           <h1>Secure your cloud. Control costs. Get AI workloads ready for production.</h1>
-          <p class="lead">
-            Work directly with a senior architect with 20+ years in technology. We help teams secure AWS, Azure and Google Cloud, see what drives their bills and decide what to fix before launch.
-          </p>
-          <div class="heroActions">
-            <a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a>
-            <a class="btn" href="#work">See recent work</a>
+          <p class="lead">Work directly with a senior architect with 20+ years in technology. We help teams secure AWS, Azure and Google Cloud, see what drives their bills and decide what to fix before launch.</p>
+          <div class="actions"><a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a><a class="btn" href="#work">See recent work</a></div>
+          <p class="where">Serving New York City, Bergen County and remote US teams.</p>
+        </div>
+        <div class="chooser" id="needs">
+          <h2>What do you need to get done?</h2>
+          <div id="start">
+            <details name="need" open>
+              <summary>Secure or migrate a regulated cloud environment</summary>
+              <div class="answer">
+                <p>A review of identity, networking, logging, and infrastructure-as-code controls, with risk-ranked findings and an implementation roadmap.</p>
+                <p class="price">Scoped after a short call</p>
+                <div class="links"><a href="/services/cloud-security-landing-zone-review.html">Cloud Security &amp; Landing Zone Review</a><a href="/services/cloud-migration.html">Cloud migration</a><a href="https://calendly.com/oleg-levenkov/15min" data-service="cloud-security-landing-zone-review" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a></div>
+              </div>
+            </details>
+            <details name="need">
+              <summary>Reduce cloud and AI spend</summary>
+              <div class="answer">
+                <p>A spending baseline, major cost drivers, prioritized savings opportunities, and a plan for budgets and alerts.</p>
+                <p class="price">From $2,450 USD</p>
+                <div class="links"><a href="/services/cloud-ai-cost-review.html">Cloud &amp; AI Cost Review</a><a href="/services/cloud-finops.html">Cloud FinOps</a><a href="https://calendly.com/oleg-levenkov/15min" data-service="cloud-ai-cost-review" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a></div>
+              </div>
+            </details>
+            <details name="need">
+              <summary>Get an AI workload ready for production</summary>
+              <div class="answer">
+                <p>A review of data access, deployment, monitoring, and cost controls, with a list of gaps to close before launch. An infrastructure and security readiness review, not model development.</p>
+                <p class="price">Scoped after a short call</p>
+                <div class="links"><a href="/services/ai-production-readiness-review.html">AI Production Readiness Review</a><a href="https://calendly.com/oleg-levenkov/15min" data-service="ai-production-readiness-review" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a></div>
+              </div>
+            </details>
+            <details name="need">
+              <summary>Improve platform reliability and delivery</summary>
+              <div class="answer">
+                <p>Kubernetes, CI/CD, incident readiness, backup and recovery testing, and platform engineering. Your team receives documented runbooks, agreed recovery expectations, and reusable delivery templates.</p>
+                
+                <div class="links"><a href="/services/platform-engineering.html">Platform engineering</a><a href="/services/resilience.html">Resilience</a><a href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a></div>
+              </div>
+            </details>
           </div>
-          <div class="proofRow" aria-label="Credentials and case studies">
-            <a class="badge" href="/about.html">3 AWS certifications</a>
-            <a class="badge" href="/about.html#recommendations">12 LinkedIn recommendations</a>
-            <a class="badge" href="/about.html">Terraform certified</a>
-            <a class="badge" href="/experience/cloud-architecture-secure-cicd.html">Case study: secure AWS &amp; Azure landing zones</a>
-            <a class="badge" href="/experience/devsecops-compliance-audit-readiness.html">Case study: DevSecOps &amp; audit readiness</a>
+          <p class="ongoing">Need ongoing guidance instead? <a href="/services/fractional-cloud-architect.html">Fractional Cloud Architect</a> or <a href="https://calendly.com/oleg-levenkov/15min" data-service="fractional-cloud-architect" target="_blank" rel="noreferrer">book a 15-minute scoping call</a>.</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="proof" aria-label="Credentials">
+      <div class="wrap">
+        <div><h3><a href="/about.html">3 AWS certifications</a></h3><p>Solutions Architect Professional, Security Specialty, and AI Practitioner.</p></div>
+        <div><h3><a href="/about.html">Terraform certified</a></h3><p>HashiCorp Terraform Intermediate Certification.</p></div>
+        <div><h3><a href="/about.html#recommendations">12 LinkedIn recommendations</a></h3><p>From colleagues, shared without client or employer names.</p></div>
+        <div><h3>Experience you can check</h3><p>Our official domain is <strong>nycconsult.com</strong>. <a href="/about.html#identity">Verify our company and contact details</a> or visit <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">NYCConsult on LinkedIn</a>.</p></div>
+      </div>
+    </section>
+
+    <section id="work" class="band">
+      <div class="wrap">
+        <div class="intro"><h2>Recent work</h2><p>Client details are confidential, so these describe the environment and the work rather than naming organizations.</p></div>
+        <div class="split">
+          <article class="project">
+            <h3><a href="/experience/cloud-architecture-secure-cicd.html">Consistent access controls across AWS and Azure</a></h3>
+            <p>Teams needed consistent access and encryption rules as they added cloud environments.</p>
+            <p>We put identity policies, key management and secrets handling into Terraform and GitOps workflows.</p>
+            <p><strong>Result:</strong> teams could reuse the same security controls when provisioning new environments.</p>
+          </article>
+          <article class="project">
+            <h3><a href="/experience/devsecops-compliance-audit-readiness.html">DevSecOps and audit readiness</a></h3>
+            <p>Regulated teams needed a way to check security requirements before releasing software.</p>
+            <p>We built security checks into delivery pipelines and mapped the work to SOC 2, PCI, HIPAA and OCC guidance.</p>
+            <p><strong>Result:</strong> engineers could see failed checks during delivery and address them before release.</p>
+          </article>
+        </div>
+        <div id="case-studies">
+          <h3 class="subhead">How we structure a secure cloud foundation</h3>
+          <div class="split">
+            <figure>
+              <img loading="lazy" width="720" height="480" src="/assets/landing-zone-reference.svg" alt="Illustrative reference landing zone with management, security, and shared-services accounts above production, non-production, and sandbox accounts, with guardrails across all accounts">
+              <figcaption>Illustrative reference architecture, not a specific client. <a href="/experience/cloud-architecture-secure-cicd.html">Read the landing-zone case study</a>.</figcaption>
+            </figure>
+            <ul class="rows">
+            <li><h4><a href="/experience/cloud-architecture-secure-cicd.html">Cloud architecture, landing zones and secure CI/CD</a></h4><p>Secure landing zones and policy-enforced cloud foundations across AWS and Azure.</p><p class="tools">Terraform, Vault, AWS SCPs, IAM, KMS, GitOps</p></li>
+            <li><h4><a href="/experience/kubernetes-observability-sre.html">Kubernetes, observability and site reliability</a></h4><p>EKS, AKS, and GKE platform patterns with SRE practices focused on uptime, incident reduction, and visibility.</p><p class="tools">Prometheus, Grafana, Datadog, Azure Monitor</p></li>
+            <li><h4><a href="/experience/devsecops-compliance-audit-readiness.html">DevSecOps, compliance and audit readiness</a></h4><p>Security controls built into delivery pipelines, with guidance on SOC 2, PCI, HIPAA, and OCC-aligned practices.</p><p class="tools">SonarQube, OWASP ZAP, Snyk, Checkov, Prisma Cloud, Aqua Security</p></li>
+            <li><h4><a href="/experience/migration-modernization-finops.html">Cloud migration, modernization, data and FinOps</a></h4><p>Migrations, infrastructure modernization, and cost optimization across publishing, SaaS, finance, and healthcare-related workloads.</p></li>
+            </ul>
           </div>
+          <div class="links"><a href="/experience/index.html">Browse all experience</a></div>
         </div>
-
-        <aside class="heroCard" aria-label="Example of how we structure a cloud foundation">
-          <h2 class="cardTitle">How we structure a secure cloud foundation</h2>
-          <figure class="workFigure"><img fetchpriority="high" width="720" height="480" src="/assets/landing-zone-reference.svg" alt="Illustrative reference landing zone with management, security, and shared-services accounts above production, non-production, and sandbox accounts, with guardrails across all accounts"></figure>
-          <p class="mini">Illustrative reference architecture, not a specific client. <a href="/experience/cloud-architecture-secure-cicd.html">Read the landing-zone case study</a>.</p>
-        </aside>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <section id="needs">
-    <div class="container">
-      <div class="sectionHead">
+    <section id="services" class="band tint">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Services</h2>
+          <p>Practical cloud, cybersecurity, and resilience services shaped around your environment and business needs.</p>
+          <p>Cost (85%) and security (82%) were the leading cloud challenges for organizations in Flexera’s <a href="https://info.flexera.com/CM-REPORT-State-of-the-Cloud" target="_blank" rel="noreferrer">2026 State of the Cloud report</a>.</p>
+        </div>
+        <div class="group">
+          <div><h3><a href="/services/cloud-foundations.html">Cloud &amp; platform engineering</a></h3><p>Build a secure foundation, modernize workloads, and make delivery repeatable.</p></div>
+          <ul class="rows">
+            <li><h4><a href="/services/cloud-consulting.html">Cloud Foundations &amp; Landing Zones</a></h4><p>Plan secure, scalable baselines across AWS, Azure, and Google Cloud.</p></li>
+            <li><h4><a href="/services/cloud-migration.html">Cloud Migration &amp; Modernization</a></h4><p>Move or modernize workloads with a clear plan and controlled cutovers.</p></li>
+            <li><h4><a href="/services/platform-engineering.html">Platform Engineering</a></h4><p>Help teams ship through supported, secure, self-service workflows.</p></li>
+            <li><h4><a href="/services/kubernetes-consulting.html">Kubernetes &amp; Runtime Modernization</a></h4><p>Improve the security and operation of EKS, AKS, and GKE platforms.</p></li>
+            <li><h4><a href="/services/fractional-cloud-architect.html">Fractional Cloud Architect</a></h4><p>A defined monthly allocation for architecture reviews, roadmap decisions, and engineering guidance.</p></li>
+          </ul>
+        </div>
+        <div class="group">
+          <div>
+            <h3><a href="/services/security-resilience-cost.html">Security, resilience &amp; cost</a></h3>
+            <p>Reduce technical risk, plan for disruption, and make cloud spend actionable.</p>
+            <div class="links"><a href="/services/security.html">Security</a><a href="/services/resilience.html">Resilience</a><a href="/services/cost-and-growth.html">Cost &amp; growth</a></div>
+          </div>
+          <ul class="rows">
+            <li><h4><a href="/services/devsecops-compliance.html">DevSecOps &amp; Compliance Readiness</a></h4><p>Integrate practical security checks and evidence into delivery workflows.</p></li>
+            <li><h4><a href="/services/cybersecurity-assessment.html">Cybersecurity Assessment &amp; Penetration Testing</a></h4><p>Risk-ranked findings, with written authorization and scope for any penetration test.</p></li>
+            <li><h4><a href="/services/high-availability-disaster-recovery.html">High Availability &amp; Disaster Recovery</a></h4><p>Recovery time and point objectives, backup, failover, and recovery exercises.</p></li>
+            <li><h4><a href="/services/cloud-finops.html">Cloud FinOps &amp; Cost Optimization</a></h4><p>Make cloud costs visible, explainable, and actionable.</p></li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn" href="/services/index.html">See all services</a></div>
+      </div>
+    </section>
+
+    <section id="small-business" class="band">
+      <div class="wrap split">
         <div>
-          <p class="sectionEyebrow">Where we help</p>
-          <h2>What are you trying to get done?</h2>
-          <p>Most engagements start with one of these four needs, each with a clear first step.</p>
+          <h2>For small businesses</h2>
+          <p>Websites and online stores, inventory connections, website care plans, and email and ad account security, within a clearly agreed scope.</p>
+          <p>A website and online store starts at $3,500 USD. An ad account security review starts at $350 USD.</p>
+          <div class="actions"><a class="btn primary" href="/services/small-business.html">See small-business services</a></div>
+          <div class="links"><a href="/services/small-business-digital-commerce.html">What each package includes</a></div>
         </div>
-      </div>
-      <div class="grid grid2">
-        <div class="card"><h3>Secure or migrate a regulated cloud environment</h3><p>AWS, Azure, and Google Cloud landing zones, Terraform, identity, logging, and audit readiness.</p><p class="needLinks"><a href="/services/cloud-security-landing-zone-review.html">Cloud Security &amp; Landing Zone Review</a><a href="/services/cloud-migration.html">Cloud migration</a></p></div>
-        <div class="card"><h3>Reduce cloud and AI spend</h3><p>Billing allocation, budget alerts, commitment review, and a prioritized list of savings opportunities.</p><p class="needLinks"><a href="/services/cloud-ai-cost-review.html">Cloud &amp; AI Cost Review</a><a href="/services/cloud-finops.html">Cloud FinOps</a></p></div>
-        <div class="card"><h3>Get an AI workload ready for production</h3><p>Review identity, data access, network controls, observability, and spend limits before rollout. An infrastructure and security readiness review, not model development.</p><p class="needLinks"><a href="/services/ai-production-readiness-review.html">AI Production Readiness Review</a></p></div>
-        <div class="card"><h3>Improve platform reliability and delivery</h3><p>Kubernetes, CI/CD, incident readiness, backup and recovery testing, and platform engineering. Your team receives documented runbooks, agreed recovery expectations, and reusable delivery templates.</p><p class="needLinks"><a href="/services/platform-engineering.html">Platform engineering</a><a href="/services/resilience.html">Resilience</a></p></div>
-      </div>
-      <p class="mini">Why these four: in Flexera’s <a href="https://info.flexera.com/CM-REPORT-State-of-the-Cloud" target="_blank" rel="noreferrer">2026 State of the Cloud report</a>, cost (85%) and security (82%) were the leading cloud challenges for organizations.</p>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Recent work</h2>
-          <p>Anonymized examples of what we deliver. Client details are confidential, so these describe the environment and the work rather than naming organizations.</p>
-        </div>
-      </div>
-      <div class="grid grid2">
-        <div class="card">
-          <h3><a href="/experience/cloud-architecture-secure-cicd.html">Consistent access controls across AWS and Azure</a></h3>
-          <p>Teams needed consistent access and encryption rules as they added cloud environments.</p>
-          <p>We put identity policies, key management and secrets handling into Terraform and GitOps workflows.</p>
-          <p><strong>Result</strong> — Teams could reuse the same security controls when provisioning new environments.</p>
-          <div class="tagRow"><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">AWS/Azure</span><span class="tag">GitOps</span></div>
-        </div>
-        <div class="card">
-          <h3><a href="/experience/devsecops-compliance-audit-readiness.html">DevSecOps and audit readiness</a></h3>
-          <p>Regulated teams needed a way to check security requirements before releasing software.</p>
-          <p>We built security checks into delivery pipelines and mapped the work to SOC 2, PCI, HIPAA and OCC guidance.</p>
-          <p><strong>Result</strong> — Engineers could see failed checks during delivery and address them before release.</p>
-          <div class="tagRow"><span class="tag">DevSecOps</span><span class="tag">SOC 2</span><span class="tag">PCI</span><span class="tag">HIPAA</span></div>
-        </div>
-      </div>
-      <div class="heroActions"><a class="btn" href="/experience/index.html">All delivery experience</a><a class="btn" href="/services/small-business.html">Small business: websites &amp; direct booking</a></div>
-    </div>
-  </section>
-
-  <section id="start">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Start with a focused engagement</h2>
-          <p>Choose a review if you need a decision on cost, security or launch readiness. Choose a fractional architect if your engineers need ongoing guidance without a full-time hire. For a new website or online store, start with <a href="/services/small-business.html">small-business services</a>.</p>
-        </div>
-      </div>
-      <div class="grid grid2">
-        <div class="card"><h3><a href="/services/cloud-ai-cost-review.html">Cloud &amp; AI Cost Review</a></h3><p>A spending baseline, major cost drivers, prioritized savings opportunities, and a plan for budgets and alerts.</p><p class="offerPrice"><a href="https://calendly.com/oleg-levenkov/15min" data-service="cloud-ai-cost-review" aria-label="Book a scoping call for cost review" target="_blank" rel="noreferrer">From $2,450 USD →</a></p></div>
-        <div class="card"><h3><a href="/services/cloud-security-landing-zone-review.html">Cloud Security &amp; Landing Zone Review</a></h3><p>A review of identity, networking, logging, and infrastructure-as-code controls, with risk-ranked findings and an implementation roadmap.</p><p class="offerPrice"><a href="https://calendly.com/oleg-levenkov/15min" data-service="cloud-security-landing-zone-review" aria-label="Book a scoping call for security review" target="_blank" rel="noreferrer">Scoped after a short call →</a></p></div>
-        <div class="card"><h3><a href="/services/ai-production-readiness-review.html">AI Production Readiness Review</a></h3><p>A review of data access, deployment, monitoring, and cost controls, with a list of gaps to close before launch.</p><p class="offerPrice"><a href="https://calendly.com/oleg-levenkov/15min" data-service="ai-production-readiness-review" aria-label="Book a scoping call for AI readiness review" target="_blank" rel="noreferrer">Scoped after a short call →</a></p></div>
-        <div class="card"><h3><a href="/services/fractional-cloud-architect.html">Fractional Cloud Architect</a></h3><p>A defined monthly allocation for architecture reviews, roadmap decisions, and engineering guidance.</p><p class="offerPrice"><a href="https://calendly.com/oleg-levenkov/15min" data-service="fractional-cloud-architect" aria-label="Book a scoping call for fractional architecture" target="_blank" rel="noreferrer">Scoped after a short call →</a></p></div>
-      </div>
-      <div class="heroActions"><a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a><a class="btn" href="mailto:info@nycconsult.com">Email us your project</a><a class="btn" href="/services/index.html">See all services</a></div>
-    </div>
-  </section>
-
-  <section id="services">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <p class="sectionEyebrow">Our services</p>
-          <h2>Comprehensive cloud consulting for what's next.</h2>
-          <p>Practical cloud, cybersecurity, resilience, and digital commerce services shaped around your environment and business needs.</p>
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="service-group-heading">
-          <span class="service-group-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.2 9a4.8 4.8 0 0 0 1.3 9.5Z"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg>
-          </span>
-          <div><h3><a href="/services/cloud-foundations.html">Cloud & platform engineering</a></h3>
-          <p>Build a secure foundation, modernize workloads, and make delivery repeatable.</p></div>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.2 9a4.8 4.8 0 0 0 1.3 9.5Z"/><path d="M12 12v6m-2.5-2.5L12 18l2.5-2.5"/></svg></span><a href="/services/cloud-consulting.html">Cloud Foundations & Landing Zones</a></h4>
-          <p>Plan secure, scalable baselines across AWS, Azure, and Google Cloud.</p>
-          <ul><li>Account, network, and identity design</li><li>Policy, logging, and infrastructure-as-code guardrails</li></ul>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 18.5h9a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 6.2 9a4.8 4.8 0 0 0 1.3 9.5Z"/><path d="M8 13h8m-3-3 3 3-3 3"/></svg></span><a href="/services/cloud-migration.html">Cloud Migration & Modernization</a></h4>
-          <p>Move or modernize workloads with a clear plan and controlled cutovers.</p>
-          <ul><li>Workload and dependency discovery</li><li>Migration waves, validation, rollback, and handoff</li></ul>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"/><path d="m4 12 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg></span><a href="/services/platform-engineering.html">Platform Engineering</a></h4>
-          <p>Help teams ship through supported, secure, self-service workflows.</p>
-          <ul><li>Golden paths and reusable service templates</li><li>Secure provisioning and delivery pipelines</li></ul>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="4"/></svg></span><a href="/services/kubernetes-consulting.html">Kubernetes & Runtime Modernization</a></h4>
-          <p>Improve the security and operation of EKS, AKS, and GKE platforms.</p>
-          <ul><li>Cluster architecture and workload security</li><li>Deployment, observability, and reliability patterns</li></ul>
-        </div>
-
-        <div class="service-group-heading">
-          <span class="service-group-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </span>
-          <div><h3><a href="/services/security-resilience-cost.html">Security, resilience & cost</a></h3>
-          <p>Reduce technical risk, plan for disruption, and make cloud spend actionable.</p></div>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><a href="/services/devsecops-compliance.html">DevSecOps & Compliance Readiness</a></h4>
-          <p>Integrate practical security checks and evidence into delivery workflows.</p>
-          <ul><li>Code, dependency, secrets, and infrastructure checks</li><li>Control mapping and evidence workflow guidance</li></ul>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3Z"/><circle cx="11" cy="11" r="2.5"/><path d="m13 13 2.5 2.5"/></svg></span><a href="/services/cybersecurity-assessment.html">Cybersecurity Assessment & Penetration Testing</a></h4>
-          <p>Understand agreed security risks and prioritize remediation.</p>
-          <ul><li>Written authorization and scope for penetration tests</li><li>Risk-ranked findings and practical recommendations</li></ul>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5m-16 7v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></span><a href="/services/high-availability-disaster-recovery.html">High Availability & Disaster Recovery</a></h4>
-          <p>Design recovery plans around business priorities and service needs.</p>
-          <ul><li>Recovery time and recovery point objectives</li><li>Backup, restore, failover, and recovery exercises</li></ul>
-        </div>
-        <div class="card service-card">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg></span><a href="/services/cloud-finops.html">Cloud FinOps & Cost Optimization</a></h4>
-          <p>Make cloud costs visible, explainable, and actionable.</p>
-          <ul><li>Allocation, budgets, and usage trends</li><li>Prioritized optimization with trade-offs and owners</li></ul>
-        </div>
-
-        <div class="service-group-heading">
-          <span class="service-group-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="m3 10 2-6h14l2 6M8 10v2m4-2v2m5-2v2M8 20v-6h8v6"/></svg>
-          </span>
-          <div><h3><a href="/services/small-business.html">Small-business digital commerce</a></h3>
-          <p>Launch a customer-friendly website or store, connect inventory, and protect advertising accounts.</p></div>
-        </div>
-        <div class="card service-card service-feature">
-          <h4><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></span><a href="/services/small-business-digital-commerce.html">Websites, Online Stores & Ad Account Security</a></h4>
-          <p>Connect your customer experience, store operations, and digital-ad account security within a clearly agreed scope.</p>
-          <ul><li>Website and online-store design and build</li><li>Inventory integration and Google Ads / Meta Ads security reviews</li></ul>
-        </div>
-      </div>
-      <div class="heroActions">
-        <a class="btn" href="/services/cloud-foundations.html">Cloud foundations</a>
-        <a class="btn" href="/services/security.html">Security</a>
-        <a class="btn" href="/services/resilience.html">Resilience</a>
-        <a class="btn" href="/services/cost-and-growth.html">Cost &amp; growth</a>
-        <a class="btn" href="/services/small-business.html">Small business</a>
-        <a class="btn primary" href="/services/index.html">See all services</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="approach">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Our approach</h2>
-          <p>A practical delivery model refined over more than 20 years of consulting, architecture, engineering, operations, migrations, and compliance-focused delivery.</p>
-        </div>
-      </div>
-
-      <div class="steps">
-        <div class="step"><div class="num">1</div><div><h3><a href="/approach/understand-the-need.html">Understand the need</a></h3><p>Review goals, current systems, risks, and delivery constraints before choosing a solution.</p></div></div>
-        <div class="step"><div class="num">2</div><div><h3><a href="/approach/design-with-guardrails.html">Design with guardrails</a></h3><p>Reference architecture + standards: identity, network, encryption, logging, and policy.</p></div></div>
-        <div class="step"><div class="num">3</div><div><h3><a href="/approach/deliver-in-milestones.html">Deliver in milestones</a></h3><p>Implement the agreed architecture, assessment, migration, or engineering scope in reviewable steps.</p></div></div>
-        <div class="step"><div class="num">4</div><div><h3><a href="/approach/prepare-for-operations.html">Prepare for operations</a></h3><p>Document ownership, runbooks, recovery expectations, and the next improvements for your team.</p></div></div>
-      </div>
-      <div class="heroActions"><a class="btn" href="/approach/index.html">See our full approach</a></div>
-    </div>
-  </section>
-
-  <section id="case-studies" class="photo-section photo-section--twilight">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Representative delivery experience</h2>
-          <p>Examples of the engineering work and technologies NYCConsult brings to client engagements.</p>
-        </div>
-      </div>
-
-      <div class="cases">
-        <div class="card">
-          <h3><a href="/experience/cloud-architecture-secure-cicd.html">Cloud Architecture, Landing Zones & Secure CI/CD</a></h3>
-          <p>Designed secure landing zones and policy-enforced cloud foundations using Terraform, Vault, AWS SCPs, IAM, KMS, and GitOps-based delivery workflows across AWS and Azure environments.</p>
-          <div class="tagRow"><span class="tag">Terraform</span><span class="tag">Vault</span><span class="tag">AWS/Azure</span><span class="tag">GitOps</span></div>
-          <div class="result"><strong>Specialists:</strong> AWS, Azure, GCP, Terraform, IAM, Vault, GitOps, CI/CD, cloud governance, and secure delivery pipelines.</div>
-        </div>
-
-        <div class="card">
-          <h3><a href="/experience/kubernetes-observability-sre.html">Kubernetes, Observability & Site Reliability Engineering</a></h3>
-          <p>Implemented EKS, AKS, and GKE platform patterns with Prometheus, Grafana, Datadog, Azure Monitor, and SRE practices focused on uptime, incident reduction, and operational visibility.</p>
-          <div class="tagRow"><span class="tag">EKS/AKS/GKE</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">SRE</span></div>
-          <div class="result"><strong>Specialists:</strong> EKS, AKS, GKE, Prometheus, Grafana, Datadog, logging, monitoring, incident response, and reliability engineering.</div>
-        </div>
-
-        <div class="card">
-          <h3><a href="/experience/devsecops-compliance-audit-readiness.html">DevSecOps, Compliance & Audit Readiness</a></h3>
-          <p>Integrated security and compliance controls directly into delivery pipelines using tools such as SonarQube, OWASP ZAP, Snyk, Checkov, Prisma Cloud, and Aqua Security, while guiding teams on SOC 2, PCI, HIPAA, and OCC-aligned practices.</p>
-          <div class="tagRow"><span class="tag">DevSecOps</span><span class="tag">SOC 2</span><span class="tag">PCI</span><span class="tag">HIPAA</span></div>
-          <div class="result"><strong>Specialists:</strong> DevSecOps, application security, vulnerability scanning, policy enforcement, evidence automation, SOC 2, PCI, HIPAA, ISO, and enterprise controls.</div>
-        </div>
-
-        <div class="card">
-          <h3><a href="/experience/migration-modernization-finops.html">Cloud Migration, Platform Modernization, Data & FinOps</a></h3>
-          <p>Led and supported cloud migrations, infrastructure modernization, reusable IaC adoption, and cost optimization initiatives across enterprise environments including publishing, SaaS, finance, and healthcare-related workloads.</p>
-          <div class="tagRow"><span class="tag">Migration</span><span class="tag">FinOps</span><span class="tag">Cloud Architecture</span><span class="tag">Automation</span></div>
-          <div class="result"><strong>Specialists:</strong> cloud migration, modernization, cost optimization, data platform enablement, automation, operating model design, and continuous improvement.</div>
-        </div>
-
-        <div class="card">
-          <h3><a href="/experience/lakefront-pocono-rentals.html">Lakefront Pocono Rentals: Website & Direct Booking</a></h3>
+        <article class="project">
+          <h3><a href="/experience/lakefront-pocono-rentals.html">Lakefront Pocono Rentals: website and direct booking</a></h3>
           <p>Website design and digital growth work for <a href="https://lakefrontpoconorentals.com" target="_blank" rel="noreferrer">Lakefront Pocono Rentals</a>, a vacation-rental business in East Stroudsburg, Pennsylvania.</p>
-          <div class="tagRow"><span class="tag">Website design</span><span class="tag">SEO</span><span class="tag">AI automation</span><span class="tag">AWS</span></div>
-          <div class="result">Guests can compare two homes side by side and reach either property’s dates and pricing in one click from the comparison table.</div>
+          <p>Guests can compare two homes side by side and reach either property’s dates and pricing in one click from the comparison table.</p>
+          <p class="tools">Website design, SEO, AI automation, AWS</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="approach" class="band tint">
+      <div class="wrap">
+        <div class="intro"><h2>How we work</h2><p>A practical delivery model refined over more than 20 years of consulting, architecture, engineering, operations, migrations, and compliance-focused delivery.</p></div>
+        <ol class="steps plain">
+          <li><h3><a href="/approach/understand-the-need.html">Understand the need</a></h3><p>Review goals, current systems, risks, and delivery constraints before choosing a solution.</p></li>
+          <li><h3><a href="/approach/design-with-guardrails.html">Design with guardrails</a></h3><p>Reference architecture and standards: identity, network, encryption, logging, and policy.</p></li>
+          <li><h3><a href="/approach/deliver-in-milestones.html">Deliver in milestones</a></h3><p>Implement the agreed architecture, assessment, migration, or engineering scope in reviewable steps.</p></li>
+          <li><h3><a href="/approach/prepare-for-operations.html">Prepare for operations</a></h3><p>Document ownership, runbooks, recovery expectations, and the next improvements for your team.</p></li>
+        </ol>
+        <div class="links"><a href="/approach/index.html">See our full approach</a></div>
+        <div id="engagement-model">
+          <h3 class="subhead">Ways to work together</h3>
+          <div class="three plain">
+            <div><h3><a href="/engagement/assess-and-plan.html">Assess and plan</a></h3><p>Start with a bounded review, risk assessment, or roadmap. Get findings, priorities, and practical next-step options.</p></div>
+            <div><h3><a href="/engagement/defined-project.html">Deliver a defined project</a></h3><p>Agree milestones and deliverables for architecture, migration, platform engineering, security, or resilience work.</p></div>
+            <div><h3><a href="/engagement/extend-delivery-capacity.html">Extend delivery capacity</a></h3><p>Arrange ongoing advisory or engineering support, with priorities and scope reviewed with your team.</p></div>
+          </div>
+          <div class="links"><a href="/engagement/index.html">Compare all options</a></div>
         </div>
       </div>
-      <div class="heroActions"><a class="btn" href="/experience/index.html">Browse all experience</a></div>
-    </div>
-  </section>
+    </section>
 
-  <section id="industries" class="photo-section photo-section--sunset">
-    <div class="container">
-      <div class="sectionHead">
+    <section id="industries" class="band">
+      <div class="wrap">
+        <div class="intro"><h2>Industries we serve</h2><p>Regulated and technology-driven organizations.</p></div>
+        <ul class="industries">
+          <li class="plain"><h3><a href="/industries/fintech-financial-services.html">FinTech &amp; Financial Services</a></h3><p>Security-conscious architecture, audit trails, and reliability for critical systems.</p></li>
+          <li class="plain"><h3><a href="/industries/healthcare-life-sciences.html">Healthcare &amp; Life Sciences</a></h3><p>Privacy-aware cloud controls, data protection, and compliant platforms.</p></li>
+          <li class="plain"><h3><a href="/industries/legal-professional-services.html">Legal &amp; Professional Services</a></h3><p>Secure collaboration, governance, and risk-managed delivery workflows.</p></li>
+          <li class="plain"><h3><a href="/industries/saas-startups.html">SaaS &amp; High-Growth Startups</a></h3><p>Platform foundations that can mature as products and teams grow.</p></li>
+          <li class="plain"><h3><a href="/industries/small-business-ecommerce.html">Small Business &amp; E-commerce</a></h3><p>Websites, online stores, inventory connections, and safer ad accounts.</p></li>
+          <li class="plain"><h3><a href="/industries/data-ai-ml-platforms.html">Data &amp; AI/ML Platforms</a></h3><p>Cloud foundations for data platforms, model pipelines, and secure experimentation.</p></li>
+          <li class="plain"><h3><a href="/industries/public-sector-regulated.html">Public Sector &amp; Regulated</a></h3><p>Governance, security controls, and clear compliance documentation.</p></li>
+        </ul>
+        <div class="links"><a href="/industries/index.html">Browse all industries</a></div>
+      </div>
+    </section>
+
+    <section id="insights" class="band tint">
+      <div class="wrap">
+        <div class="intro"><h2>Practical guides</h2><p>Starting points for cloud migration, security, reliability, and cost management.</p></div>
+        <div class="three plain">
+          <div><h3><a href="/insights/landing-zone-checklist.html">Cloud landing zone planning checklist</a></h3><p>Key decisions for identity, networking, logging, policy, and operating ownership before workloads move.</p></div>
+          <div><h3><a href="/insights/kubernetes-production-readiness.html">Kubernetes production readiness</a></h3><p>A practical review of cluster security, deployment safety, observability, reliability, and operations.</p></div>
+          <div><h3><a href="/insights/cloud-finops-review.html">Cloud FinOps review guide</a></h3><p>How to investigate cloud spend, prioritize optimization, and build ongoing cost ownership.</p></div>
+        </div>
+        <div class="links"><a href="/insights/index.html">Browse all insights</a><a href="/insights/disaster-recovery-planning.html#worksheet">Try the recovery time calculator</a></div>
+      </div>
+    </section>
+
+    <section id="faq" class="band">
+      <div class="wrap faq">
+        <div><h2>Questions</h2><div class="links"><a href="/faq.html">See all 16 FAQs</a></div></div>
         <div>
-          <h2>Industries we serve</h2>
-          <p>We support organizations in regulated and technology-driven industries with cloud, infrastructure, automation, security, compliance, and platform modernization.</p>
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="card"><h3><a href="/industries/fintech-financial-services.html">FinTech & Financial Services</a></h3><p>Security-conscious architecture, audit trails, and reliability for critical systems.</p></div>
-        <div class="card"><h3><a href="/industries/healthcare-life-sciences.html">Healthcare & Life Sciences</a></h3><p>Privacy-aware cloud controls, data protection, and compliant platforms.</p></div>
-        <div class="card"><h3><a href="/industries/legal-professional-services.html">Legal & Professional Services</a></h3><p>Secure collaboration, governance, and risk-managed delivery workflows.</p></div>
-        <div class="card"><h3><a href="/industries/saas-startups.html">SaaS & High-Growth Startups</a></h3><p>Platform foundations that can mature as products and teams grow.</p></div>
-        <div class="card"><h3><a href="/industries/small-business-ecommerce.html">Small Business & E-commerce</a></h3><p>Websites, online stores, inventory connections, and safer ad accounts.</p></div>
-        <div class="card"><h3><a href="/industries/data-ai-ml-platforms.html">Data & AI/ML Platforms</a></h3><p>Cloud foundations for data platforms, model pipelines, and secure experimentation.</p></div>
-        <div class="card"><h3><a href="/industries/public-sector-regulated.html">Public Sector & Regulated</a></h3><p>Governance, security controls, and clear compliance documentation.</p></div>
-      </div>
-      <div class="heroActions"><a class="btn" href="/industries/index.html">Browse all industries</a></div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Experience you can check</h2>
-          <p>NYCConsult is a cloud architecture and platform engineering consultancy serving New York City, Bergen County and remote US teams. Our official domain is <strong>nycconsult.com</strong>. <a href="/about.html#identity">Verify our company and contact details</a>.</p>
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="card"><h3>AWS certified</h3><p>Solutions Architect – Professional, Security – Specialty, and AI Practitioner.</p></div>
-        <div class="card"><h3>Terraform certified</h3><p>HashiCorp Terraform Intermediate Certification for infrastructure as code.</p></div>
-        <div class="card"><h3>Recommended by colleagues</h3><p>12 recommendations on LinkedIn, shared without client or employer names.</p></div>
-      </div>
-      <div class="heroActions"><a class="btn primary" href="/about.html">About NYCConsult</a><a class="btn" href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">NYCConsult on LinkedIn</a></div>
-    </div>
-  </section>
-
-  <section id="insights">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Insights & practical guides</h2>
-          <p>Practical starting points for cloud migration, security, reliability, cost management, and digital growth.</p>
-        </div>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3><a href="/insights/landing-zone-checklist.html">Cloud landing zone planning checklist</a></h3>
-          <p>Key decisions for identity, networking, logging, policy, and operating ownership before workloads move.</p>
-        </div>
-        <div class="card">
-          <h3><a href="/insights/kubernetes-production-readiness.html">Kubernetes production readiness</a></h3>
-          <p>A practical review of cluster security, deployment safety, observability, reliability, and operations.</p>
-        </div>
-        <div class="card">
-          <h3><a href="/insights/cloud-finops-review.html">Cloud FinOps review guide</a></h3>
-          <p>How to investigate cloud spend, prioritize optimization, and build ongoing cost ownership.</p>
-        </div>
-      </div>
-      <div class="heroActions"><a class="btn" href="/insights/index.html">Browse all insights</a><a class="btn" href="/insights/disaster-recovery-planning.html#worksheet">Try the recovery time calculator</a></div>
-    </div>
-  </section>
-
-  <section id="engagement-model" class="photo-section photo-section--skyline">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Ways to work together</h2>
-          <p>Choose an engagement that fits the question you need answered and the work you need delivered.</p>
-        </div>
-      </div>
-
-      <div class="quotes">
-        <div class="card">
-          <h3><a href="/engagement/assess-and-plan.html">Assess & plan</a></h3>
-          <p>Start with a bounded review, risk assessment, or roadmap. Get findings, priorities, and practical next-step options.</p>
-        </div>
-        <div class="card">
-          <h3><a href="/engagement/defined-project.html">Deliver a defined project</a></h3>
-          <p>Agree milestones and deliverables for architecture, migration, platform engineering, security, or resilience work.</p>
-        </div>
-        <div class="card">
-          <h3><a href="/engagement/extend-delivery-capacity.html">Extend delivery capacity</a></h3>
-          <p>Arrange ongoing advisory or engineering support, with priorities and scope reviewed with your team.</p>
-        </div>
-      </div>
-      <div class="heroActions"><a class="btn primary" href="#contact">Discuss engagement options</a><a class="btn" href="/engagement/index.html">Compare all options</a></div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>FAQ</h2>
-          <p>Answers to the questions we hear most often. </p>
-        </div>
-      </div>
-
-      <details><summary>How can I verify that I’m talking to NYCConsult?</summary><p>NYCConsult provides technology consulting in New York City, Bergen County and remotely across the US. Our website is nycconsult.com and our project inbox is info@nycconsult.com. We have no affiliation with similarly named immigration, medical or shipping consultancies.</p></details>
-      <details><summary>How do I choose a fractional cloud architect for a HIPAA workload in NYC?</summary><p>Ask the architect to walk through where patient data flows, who can access it, how access is logged and how recovery is tested. Request a sample risk register and agree on who owns each fix. NYCConsult can review these decisions with your engineering and security leads. Use a redacted diagram for the first call.</p></details>
-      <details><summary>When should we choose a project review over a fractional cloud architect?</summary><p>Choose a focused review for one decision, such as whether a landing zone is ready for production. Choose a fractional architect when your team needs recurring design reviews, roadmap decisions and implementation guidance across releases.</p></details>
-      <details><summary>How much does a cloud cost review cost?</summary><p>The NYCConsult Cloud &amp; AI Cost Review starts at $2,450 USD. You get a spending baseline, a list of the largest cost drivers, prioritized savings opportunities and a plan for budgets and alerts.</p></details>
-      <details><summary>What should I bring to a 15-minute scoping call?</summary><p>Bring one decision you need to make, your cloud provider, a target date and any constraints. A high-level description is enough. Leave out credentials, patient data and other sensitive information.</p></details>
-      <details>
+<details><summary>How can I verify that I’m talking to NYCConsult?</summary><p>NYCConsult provides technology consulting in New York City, Bergen County and remotely across the US. Our website is nycconsult.com and our project inbox is info@nycconsult.com. We have no affiliation with similarly named immigration, medical or shipping consultancies.</p></details>
+<details><summary>How do I choose a fractional cloud architect for a HIPAA workload in NYC?</summary><p>Ask the architect to walk through where patient data flows, who can access it, how access is logged and how recovery is tested. Request a sample risk register and agree on who owns each fix. NYCConsult can review these decisions with your engineering and security leads. Use a redacted diagram for the first call.</p></details>
+<details><summary>When should we choose a project review over a fractional cloud architect?</summary><p>Choose a focused review for one decision, such as whether a landing zone is ready for production. Choose a fractional architect when your team needs recurring design reviews, roadmap decisions and implementation guidance across releases.</p></details>
+<details><summary>How much does a cloud cost review cost?</summary><p>The NYCConsult Cloud &amp; AI Cost Review starts at $2,450 USD. You get a spending baseline, a list of the largest cost drivers, prioritized savings opportunities and a plan for budgets and alerts.</p></details>
+<details><summary>What should I bring to a 15-minute scoping call?</summary><p>Bring one decision you need to make, your cloud provider, a target date and any constraints. A high-level description is enough. Leave out credentials, patient data and other sensitive information.</p></details>
+<details>
         <summary>What kind of company is NYCConsult?</summary>
         <p>NYCConsult is a technology consulting company with more than 20 years in business. We work through a team of specialists across cloud architecture, platform engineering, DevSecOps, Kubernetes, security, compliance, observability, automation, data, and cloud optimization. Engagements are staffed based on the scope, timeline, and technologies involved.</p>
       </details>
-      <details>
+<details>
         <summary>What cloud platforms does NYCConsult support?</summary>
         <p>NYCConsult supports AWS, Microsoft Azure, and Google Cloud Platform (GCP), including cloud architecture, landing zones, migration, Kubernetes, security, and cost optimization.</p>
       </details>
-      <details>
+<details>
         <summary>Can NYCConsult help plan or deliver a cloud migration?</summary>
         <p>Yes. NYCConsult can assess workloads, define a migration roadmap, design secure cloud foundations, and support migration and modernization across AWS, Azure, and Google Cloud.</p>
       </details>
-      <details>
+<details>
         <summary>What does a cybersecurity assessment and penetration test include?</summary>
         <p>A cybersecurity assessment reviews the agreed environment, security controls, and risk areas. Any penetration test is authorized in writing and limited to an agreed scope. Deliverables include prioritized findings and remediation recommendations; testing is not a certification or guarantee that every vulnerability will be found.</p>
       </details>
-      <details>
+<details>
         <summary>Can NYCConsult help with high availability and disaster recovery?</summary>
         <p>Yes. Planning can cover recovery requirements, RTO and RPO objectives, backup and restore, failover architecture, runbooks, and recovery exercises, tailored to service criticality, risk, and cost.</p>
       </details>
-      <div class="heroActions"><a class="btn" href="/faq.html">See all 16 FAQs</a></div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="sectionHead">
-        <div>
-          <h2>Contact</h2>
-          <p>We respond within 1 business day. For urgent issues, include <strong>“URGENT”</strong> in your message and provide a callback number.</p>
         </div>
       </div>
+    </section>
 
-      <div class="contact">
-        <div class="card">
-          <h3>Book a 15-min call</h3>
-          <p style="color:var(--muted); margin-top:8px;">
-            Ideal if you need: an experienced consulting partner to assess your environment, provide specialists in key technologies, define a cloud and security roadmap, modernize delivery pipelines, improve reliability, or execute a platform transformation.
-          </p>
-          <div class="tagRow" aria-label="Quick options">
-            <span class="tag">Landing Zone Review</span>
-            <span class="tag">Platform MVP Plan</span>
-            <span class="tag">Compliance Readiness</span>
-            <span class="tag">FinOps & Cost Review</span>
-          </div>
-          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-            <a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book via Calendly</a>
-            <a class="btn" href="mailto:info@nycconsult.com">Email us</a>
-            <a class="btn" href="tel:+16469440667">Call +1 (646) 944-0667</a>
-            <a class="btn" href="/contact.html">Contact page</a>
-          </div>
-        </div>
-
+    <section id="contact" class="band contact">
+      <div class="wrap">
+        <h2>Bring one decision you need to make</h2>
+        <p>Tell us your cloud provider, a target date and any constraints. Leave out credentials, patient data and other sensitive information.</p>
+        <p>We respond within 1 business day. For urgent issues, include “URGENT” in your message and provide a callback number.</p>
+        <div class="actions"><a class="btn primary" href="https://calendly.com/oleg-levenkov/15min" target="_blank" rel="noreferrer">Book a 15-minute scoping call</a><a class="btn" href="mailto:info@nycconsult.com">Email us</a><a class="btn" href="tel:+16469440667">Call +1 (646) 944-0667</a><a class="btn" href="/contact.html">Contact page</a></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
-      <div class="footerRow">
-        <div>
-          <strong style="color:var(--text);">NYCConsult</strong><br/>
-          <span>Cloud • Platform Engineering • DevSecOps • Compliance</span>
-        </div>
-        <div>
-          <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">Company LinkedIn</a>
-          &nbsp;•&nbsp;
-          <a href="/about.html">About</a>
-          &nbsp;•&nbsp;
-          <a href="/services/index.html">Services</a>
-          &nbsp;•&nbsp;
-          <a href="/faq.html">FAQ</a>
-          &nbsp;•&nbsp;
-          <a href="/privacy.html">Privacy notice</a>
-          &nbsp;•&nbsp;
-          <a href="mailto:info@nycconsult.com">info@nycconsult.com</a>
-          &nbsp;•&nbsp;
-          <a href="tel:+16469440667">+1 (646) 944-0667</a>
-        </div>
-      </div>
-      <div class="fineprint" style="margin-top:14px;">
-        15 Wright St, Woodcliff Lake, NJ 07677
-      </div>
-      <div class="fineprint" style="margin-top:6px;">
-        © <span id="year"></span> NYCConsult. All rights reserved.
-      </div>
+      <strong>NYCConsult</strong>: cloud, platform engineering, DevSecOps and compliance.
+      <nav aria-label="Footer">
+        <a href="/services/index.html">Services</a>
+        <a href="/about.html">About</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/privacy.html">Privacy notice</a>
+        <a href="https://www.linkedin.com/company/2863925/" target="_blank" rel="noreferrer">Company LinkedIn</a>
+        <a href="mailto:info@nycconsult.com">info@nycconsult.com</a>
+        <a href="tel:+16469440667">+1 (646) 944-0667</a>
+      </nav>
+      <address>15 Wright St, Woodcliff Lake, NJ 07677</address>
+      © <span id="year"></span> NYCConsult. All rights reserved.
     </div>
   </footer>
 

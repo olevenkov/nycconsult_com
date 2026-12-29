@@ -113,7 +113,7 @@
       banner.hidden = false;
       acceptButton.focus();
     });
-    footer.append(" · ", settingsButton);
+    footer.append(" ", settingsButton);
   }
 
   document.addEventListener("click", (event) => {
