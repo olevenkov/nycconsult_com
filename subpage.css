@@ -192,8 +192,8 @@ li + li { margin-top: 8px; }
 .insight-card h3 a { color: var(--page-text); text-decoration: underline; text-decoration-color: #9db1cc; text-underline-offset: 4px; }
 .insight-card h3 a:hover { color: var(--page-blue); text-decoration-color: currentColor; }
 .insight-card p { margin: 0; font-size: 15px; }
-.insight-card .eyebrow { order: 2; margin: 10px 0 0; color: var(--page-text); }
-.insight-card .eyebrow.lead-in { order: 0; margin: 0 0 4px; color: var(--page-muted); }
+.insight-card .eyebrow { margin: 10px 0 0; color: var(--page-text); }
+.insight-card .eyebrow.lead-in { order: -1; margin: 0 0 4px; color: var(--page-muted); }
 
 .site-footer { padding: 36px 0 48px; border-top: 1px solid var(--page-border); color: var(--page-muted); font-size: 14px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 12px 0; }
@@ -232,7 +232,7 @@ li + li { margin-top: 8px; }
 }
 .consent-actions button:last-child { border-color: var(--page-blue); color: #fff; background: var(--page-blue); }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .site-links { display: none; }
   .site-menu { display: block; }
 }
@@ -259,6 +259,10 @@ li + li { margin-top: 8px; }
 
 .tag-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; }
 .tag-list li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--page-border); color: var(--page-text); font-size: .92rem; font-weight: 600; }
+.page-container > article section figure:not(:last-child) figcaption { margin-bottom: 28px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 56px; align-items: start; }
+.contact-phone { font-family: Georgia, serif; font-size: 1.9rem; }
+@media (max-width: 760px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
 .contact-form { display: grid; gap: 12px; max-width: 640px; }
 .contact-form label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; color: var(--page-text); }
 .contact-form input, .contact-form textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--page-border); border-radius: 8px; background: #fff; color: var(--page-text); font: inherit; }
