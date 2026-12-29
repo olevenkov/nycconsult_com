@@ -171,6 +171,7 @@
     .three{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:40px; }
     .offer{ display:flex; flex-direction:column; padding-top:24px; border-top:2px solid var(--ink); }
     .offer p{ margin:0 0 16px; }
+    .offer p strong{ color:var(--ink); }
     .prices{ margin:auto 0 0; padding:0; list-style:none; }
     .prices li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin:0; padding:12px 0; border-top:1px solid var(--line); }
     .prices strong{ flex:none; color:var(--ink); font:400 1.5rem var(--serif); }
@@ -178,6 +179,7 @@
     .offer .links{ margin-top:12px; }
     .note{ margin:28px 0 0; font-size:14px; }
     .aside{ margin:32px 0 0; padding-top:20px; border-top:1px solid var(--line); }
+    .aside + .aside{ margin-top:12px; padding-top:0; border-top:0; }
 
     .split{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:56px; align-items:start; }
     figure{ margin:0 0 20px; }
@@ -232,7 +234,7 @@
       "name": "How much does it cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A website and online store starts at $3,500 USD, an inventory integration at $2,100 and an ad account security review at $350. A cloud cost review starts at $2,450, a recovery plan for one important system at $3,500 and a security assessment of one web application at $5,250. These are starting estimates. We agree the final price in writing before any work starts."
+        "text": "A Cloud Bill Quick Check is $495 USD and a full cost review starts at $1,250. A Small Business Security Checkup is $1,495 for up to 25 employees, $2,495 for 26 to 100 and $3,995 for 101 to 500. Part-time advice is $1,250 a month for 4 hours or $2,500 for 10. An ad account security review starts at $350, and a website and online store at $3,500. We agree the price in writing before any work starts."
       }
     },
     {
@@ -292,25 +294,26 @@
         <h2>What we can help with</h2>
         <div class="three">
           <article class="offer">
+            <h3>Cloud bill doubled?</h3>
+            <p><strong>Cloud Bill Quick Check.</strong> In 1 to 2 days we find the top savings in your AWS, Azure or Google bill. The $495 is credited toward a full review.</p>
+            <ul class="prices"><li><span>Quick check</span><strong>$495</strong></li><li><span>Full review and savings plan</span><strong><small>from</small> $1,250</strong></li></ul>
+            <div class="links"><a href="/services/cloud-ai-cost-review.html#quick-check">What’s included</a></div>
+          </article>
+          <article class="offer">
             <h3>Worried about hackers, or your insurer is asking?</h3>
-            <p>We check who can get into your accounts and systems, and give you a written list of what to fix. This is prevention, not emergency help for an account that is already compromised.</p>
-            <ul class="prices"><li><span>Ad account security review</span><strong><small>from</small> $350</strong></li><li><span>Security assessment of one web application</span><strong><small>from</small> $5,250</strong></li></ul>
-            <div class="links"><a href="/services/small-business-digital-commerce.html">Ad account review</a><a href="/services/cybersecurity-assessment.html">Security assessment</a></div>
+            <p><strong>Small Business Security Checkup.</strong> A plain-language report, your top 10 fixes and a call to go through them. It is not emergency help for an account that is already compromised.</p>
+            <ul class="prices"><li><span>Up to 25 employees</span><strong>$1,495</strong></li><li><span>26 to 100 employees</span><strong>$2,495</strong></li><li><span>101 to 500 employees</span><strong>$3,995</strong></li><li><span>Ad accounts only</span><strong><small>from</small> $350</strong></li></ul>
+            <div class="links"><a href="/services/small-business-digital-commerce.html#security-checkup">What’s included</a></div>
           </article>
           <article class="offer">
-            <h3>Cloud bill doubled, or a system went down?</h3>
-            <p>We find what is driving the bill, and write down how an important system gets back up next time.</p>
-            <ul class="prices"><li><span>Find where the money goes</span><strong><small>from</small> $2,450</strong></li><li><span>Recovery plan for one system</span><strong><small>from</small> $3,500</strong></li></ul>
-            <div class="links"><a href="/services/cloud-ai-cost-review.html">Cost review</a><a href="/services/high-availability-disaster-recovery.html">Recovery planning</a></div>
-          </article>
-          <article class="offer">
-            <h3>Customers can’t find you, book or buy?</h3>
-            <p>We build websites and online stores that work on phones, and can connect your stock system to them.</p>
-            <ul class="prices"><li><span>Website and online store</span><strong><small>from</small> $3,500</strong></li><li><span>Inventory connection</span><strong><small>from</small> $2,100</strong></li></ul>
-            <div class="links"><a href="/services/small-business.html">Website packages</a></div>
+            <h3>Need someone to ask?</h3>
+            <p><strong>Part-time Cloud Advisor.</strong> A senior person for questions on outages, security, suppliers and what to fix next. Month to month.</p>
+            <ul class="prices"><li><span>4 hours a month</span><strong>$1,250</strong></li><li><span>10 hours a month</span><strong>$2,500</strong></li></ul>
+            <div class="links"><a href="/services/fractional-cloud-architect.html#pricing">How it works</a></div>
           </article>
         </div>
-        <p class="note">Prices are starting estimates for a defined example project. The final price is agreed in writing before work starts.</p>
+        <p class="note">Prices cover a fixed scope. Larger or different work is quoted, and the price is agreed in writing before work starts. Taxes and third-party fees are additional.</p>
+        <p class="aside">Also: <a href="/services/small-business.html">websites and online stores</a> from $3,500, and a <a href="/services/high-availability-disaster-recovery.html">recovery plan for one important system</a> from $3,500.</p>
         <p class="aside">For larger or regulated teams: <a href="/services/index.html">all services</a>, <a href="/experience/index.html">experience</a>, <a href="/industries/index.html">industries</a> and <a href="/engagement/index.html">ways to work together</a>.</p>
       </div>
     </section>
@@ -348,7 +351,7 @@
       <div class="wrap faq">
         <div><h2>Questions</h2><div class="links"><a href="/faq.html">More questions and answers</a></div></div>
         <div>
-<details><summary>How much does it cost?</summary><p>A website and online store starts at $3,500 USD, an inventory integration at $2,100 and an ad account security review at $350. A cloud cost review starts at $2,450, a recovery plan for one important system at $3,500 and a security assessment of one web application at $5,250. These are starting estimates. We agree the final price in writing before any work starts.</p></details>
+<details><summary>How much does it cost?</summary><p>A Cloud Bill Quick Check is $495 USD and a full cost review starts at $1,250. A Small Business Security Checkup is $1,495 for up to 25 employees, $2,495 for 26 to 100 and $3,995 for 101 to 500. Part-time advice is $1,250 a month for 4 hours or $2,500 for 10. An ad account security review starts at $350, and a website and online store at $3,500. We agree the price in writing before any work starts.</p></details>
 <details><summary>What should I bring to a 15-minute call?</summary><p>Bring the one problem you want solved, when you need it done and any limits. A short description is enough. Do not send passwords, customer or patient data or other sensitive information.</p></details>
 <details><summary>Do you work with businesses near me?</summary><p>We are based in Woodcliff Lake, New Jersey. We serve New York City and Bergen County, and work remotely with businesses across the US.</p></details>
 <details><summary>How can I verify that I’m talking to NYCConsult?</summary><p>NYCConsult provides technology consulting in New York City, Bergen County and remotely across the US. Our website is nycconsult.com and our project inbox is info@nycconsult.com. We have no affiliation with similarly named immigration, medical or shipping consultancies.</p></details>

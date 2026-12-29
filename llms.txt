@@ -4,10 +4,11 @@
 
 ## Services
 
-- [Cloud and AI cost review](https://nycconsult.com/services/cloud-ai-cost-review.html): Spending baseline and prioritized savings opportunities, from $2,450 USD.
+- [Cloud and AI cost review](https://nycconsult.com/services/cloud-ai-cost-review.html): Spending baseline and prioritized savings opportunities, from $1,250 USD.
+- [Small business security checkup](https://nycconsult.com/services/small-business-digital-commerce.html#security-checkup): Fixed scope, from $1,495 USD.
 - [Cloud security and landing zones](https://nycconsult.com/services/cloud-security-landing-zone-review.html): Identity, network, logging and infrastructure controls.
 - [AI production readiness](https://nycconsult.com/services/ai-production-readiness-review.html): Review deployment risks before launch.
-- [Fractional cloud architect](https://nycconsult.com/services/fractional-cloud-architect.html): Recurring engineering guidance and design reviews.
+- [Fractional cloud architect](https://nycconsult.com/services/fractional-cloud-architect.html): Recurring engineering guidance and design reviews, from $1,250 USD a month.
 
 ## Evidence and contact
 
