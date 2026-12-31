@@ -1,0 +1,33 @@
+name: SEO health
+
+on:
+  schedule:
+    - cron: '17 13 * * 1' # Mondays, 13:17 UTC
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      wait:
+        type: number
+        default: 0
+      skip_external:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Live SEO health
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live site
+        env:
+          WAIT: ${{ inputs.wait || 0 }}
+          SKIP: ${{ inputs.skip_external && '--skip-external' || '' }}
+        run: python3 scripts/seo_live_check.py --wait "$WAIT" $SKIP
+      - name: Validate structured data against Schema.org
+        if: ${{ !cancelled() }}
+        run: python3 scripts/schema_validate.py .

@@ -47,6 +47,8 @@ jobs:
           else
             python3 scripts/seo_validate.py "$RUNNER_TEMP/seo-site"
           fi
+      - name: Validate structured data against Schema.org
+        run: python3 scripts/schema_validate.py "$RUNNER_TEMP/seo-site"
       - name: Lighthouse mobile audit
         shell: bash
         run: |
@@ -130,3 +132,13 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
             --paths "/*"
+
+  verify:
+    name: Verify production
+    needs: deploy
+    permissions:
+      contents: read
+    uses: ./.github/workflows/seo-health.yml
+    with:
+      wait: 600
+      skip_external: true
