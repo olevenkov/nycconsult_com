@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -11,11 +14,73 @@ permissions:
   contents: read
 
 concurrency:
-  group: nycconsult-production
+  group: nycconsult-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  seo:
+    name: SEO quality gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Stage exact website and previous revision
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/seo-site" "$RUNNER_TEMP/seo-base"
+          paths=('*.html' '*.css' '*.js' '*.png' '*.jpg' '*.webp' '*.gif' '*.svg' '*.ico' '*.woff' '*.woff2' '*.pdf' robots.txt llms.txt sitemap.xml site.webmanifest ':(exclude)infra/*')
+          git ls-files -z -- "${paths[@]}" | tar -c --null -T - | tar -x -C "$RUNNER_TEMP/seo-site"
+          if [[ -n "$BASE_SHA" && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]] && git cat-file -e "$BASE_SHA^{commit}"; then
+            git archive "$BASE_SHA" | tar -x -C "$RUNNER_TEMP/seo-base"
+          fi
+      - name: Validate SEO regressions
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/seo-base/index.html" ]]; then
+            python3 scripts/seo_validate.py "$RUNNER_TEMP/seo-site" --baseline "$RUNNER_TEMP/seo-base"
+          else
+            python3 scripts/seo_validate.py "$RUNNER_TEMP/seo-site"
+          fi
+      - name: Lighthouse mobile audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory "$RUNNER_TEMP/seo-site" &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          mkdir -p "$RUNNER_TEMP/lighthouse"
+          for page in index.html services/cloud-consulting.html contact.html; do
+            name=${page//\//-}
+            npx --yes lighthouse@12.6.0 "http://127.0.0.1:8080/$page" --quiet --chrome-flags='--headless --no-sandbox' --only-categories=performance,seo,accessibility,best-practices --output=json --output-path="$RUNNER_TEMP/lighthouse/$name.json"
+          done
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          failed = False
+          for path in pathlib.Path(os.environ['RUNNER_TEMP'], 'lighthouse').glob('*.json'):
+              data = json.loads(path.read_text())
+              for category, floor in {'seo': .90, 'performance': .70, 'accessibility': .85, 'best-practices': .80}.items():
+                  score = data['categories'][category]['score']
+                  print(f'{path.name}: {category} {score}')
+                  if score is None or score < floor:
+                      print(f'::error::{path.name}: {category} below {floor}')
+                      failed = True
+          sys.exit(failed)
+          PY
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: ${{ runner.temp }}/lighthouse/*.json
+          if-no-files-found: ignore
   deploy:
+    needs: seo
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
