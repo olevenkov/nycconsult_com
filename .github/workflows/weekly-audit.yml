@@ -1,0 +1,51 @@
+name: Weekly SEO and AI crawler audit
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'  # Mondays 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit the live site
+        run: python3 scripts/live_audit.py
+      - name: Lighthouse mobile audit
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lighthouse"
+          for page in '' services/security.html services/cloud-consulting.html contact.html; do
+            name=${page//\//-}
+            npx --yes lighthouse@12.6.0 "https://nycconsult.com/$page" --quiet --chrome-flags='--headless --no-sandbox' --only-categories=performance,seo,accessibility,best-practices --output=json --output-path="$RUNNER_TEMP/lighthouse/${name:-home}.json"
+          done
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          failed = False
+          lines = ['## Lighthouse mobile scores']
+          for path in sorted(pathlib.Path(os.environ['RUNNER_TEMP'], 'lighthouse').glob('*.json')):
+              data = json.loads(path.read_text())
+              for category, floor in {'seo': .90, 'performance': .70, 'accessibility': .85, 'best-practices': .80}.items():
+                  score = data['categories'][category]['score']
+                  lines.append(f'- {path.stem}: {category} {score}')
+                  if score is None or score < floor:
+                      print(f'::error::{path.stem}: {category} below {floor}')
+                      failed = True
+          print('\n'.join(lines))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('\n'.join(lines) + '\n')
+          sys.exit(failed)
+          PY
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: ${{ runner.temp }}/lighthouse/*.json
+          if-no-files-found: ignore

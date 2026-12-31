@@ -129,7 +129,9 @@
         if (f.website.value) return;
         var phone = f.phone.value.trim();
         var message = f.message.value.trim();
-        var payload = { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(), message: message + (phone ? "\n\nPhone: " + phone : "") };
+        var source = window.nycLeadSource ? window.nycLeadSource() : "";
+        var details = [phone && "Phone: " + phone, source && "Source: " + source].filter(Boolean).join("\n");
+        var payload = { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(), message: message + (details ? "\n\n" + details : "") };
         if (!payload.name || !payload.email || !f.email.checkValidity() || message.length < 10) {
           fail("Please enter your name, a valid email and at least 10 characters about what you need.");
           return;

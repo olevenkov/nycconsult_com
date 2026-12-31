@@ -9,6 +9,45 @@
     console.error("Could not read analytics consent preference.", error);
   }
 
+  const sourceKey = "nycconsult-lead-source";
+
+  // How this visit arrived, for the contact form. Null after in-site navigation.
+  function readVisit() {
+    const params = new URLSearchParams(window.location.search);
+    const clean = (value) => value.replace(/[^\w .\-\/]/g, "").slice(0, 80);
+    let from = "";
+    try {
+      if (document.referrer) from = new URL(document.referrer).hostname;
+    } catch (error) {
+      console.error("Could not read the referring site.", error);
+    }
+    const tags = ["utm_source", "utm_medium", "utm_campaign"]
+      .filter((name) => params.get(name))
+      .map((name) => `${name.slice(4)} ${clean(params.get(name))}`);
+    if (["gclid", "gbraid", "wbraid"].some((name) => params.has(name))) tags.push("Google Ads click");
+    if (!tags.length && from === window.location.hostname) return null;
+    return [`first page ${clean(window.location.pathname)}`, `from ${from || "direct or unknown"}`, ...tags].join(", ");
+  }
+
+  let visitSource = null;
+  try {
+    visitSource = window.sessionStorage.getItem(sourceKey);
+  } catch (error) {
+    console.error("Could not read the visit source.", error);
+  }
+  visitSource = visitSource || readVisit();
+  window.nycLeadSource = () => visitSource || "";
+
+  // Kept across pages only with analytics consent.
+  function storeSource() {
+    try {
+      if (choice !== "accepted") window.sessionStorage.removeItem(sourceKey);
+      else if (visitSource) window.sessionStorage.setItem(sourceKey, visitSource);
+    } catch (error) {
+      console.error("Could not save the visit source.", error);
+    }
+  }
+
   function loadAnalytics() {
     if (analyticsLoaded) return;
     analyticsLoaded = true;
@@ -33,6 +72,7 @@
     } catch (error) {
       console.error("Could not save analytics consent preference.", error);
     }
+    storeSource();
 
     if (choice === "accepted") {
       if (analyticsLoaded) {
@@ -141,6 +181,8 @@
       window.gtag("event", "email_click", { page_path: window.location.pathname, link_text: (emailLink.textContent || "").trim().slice(0, 60), transport_type: "beacon" });
     }
   });
+
+  storeSource();
 
   if (choice === "accepted") {
     loadAnalytics();
