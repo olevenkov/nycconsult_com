@@ -10,6 +10,12 @@
 - [AI production readiness](https://nycconsult.com/services/ai-production-readiness-review.html): Review deployment risks before launch.
 - [Fractional cloud architect](https://nycconsult.com/services/fractional-cloud-architect.html): Recurring engineering guidance and design reviews, from $1,250 USD a month.
 
+- [Cloud consulting](https://nycconsult.com/services/cloud-consulting.html): AWS, Azure and Google Cloud architecture and advisory.
+- [Platform engineering](https://nycconsult.com/services/platform-engineering.html): Secure delivery workflows and reusable infrastructure.
+- [DevSecOps and compliance readiness](https://nycconsult.com/services/devsecops-compliance.html): Security controls and evidence workflows.
+- [Disaster recovery planning](https://nycconsult.com/services/high-availability-disaster-recovery.html): Recovery objectives, backups and recovery exercises.
+- [Small business websites and online stores](https://nycconsult.com/services/small-business.html): Websites, online commerce and integrations.
+
 ## Evidence and contact
 
 - [Qualifications and colleague recommendations](https://nycconsult.com/about.html)
