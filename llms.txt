@@ -11,6 +11,10 @@
 - [Fractional cloud architect](https://nycconsult.com/services/fractional-cloud-architect.html): Recurring engineering guidance and design reviews, from $1,250 USD a month.
 
 - [Cloud consulting](https://nycconsult.com/services/cloud-consulting.html): AWS, Azure and Google Cloud architecture and advisory.
+- [AWS consulting in New Jersey and NYC](https://nycconsult.com/services/aws-consulting.html): Architecture, security and cost work on AWS.
+- [Terraform consulting](https://nycconsult.com/services/terraform-consulting.html): Infrastructure as code for AWS, Azure and Google Cloud.
+- [Small business website design, Bergen County](https://nycconsult.com/services/small-business-website-design.html): Websites and online stores, from $3,500 USD.
+- [HIPAA cloud consulting](https://nycconsult.com/industries/healthcare-life-sciences.html): Access, logging, recovery and evidence for healthcare teams.
 - [Platform engineering](https://nycconsult.com/services/platform-engineering.html): Secure delivery workflows and reusable infrastructure.
 - [DevSecOps and compliance readiness](https://nycconsult.com/services/devsecops-compliance.html): Security controls and evidence workflows.
 - [Disaster recovery planning](https://nycconsult.com/services/high-availability-disaster-recovery.html): Recovery objectives, backups and recovery exercises.

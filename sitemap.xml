@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nycconsult.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/cloud-consulting.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/cloud-migration.html</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://nycconsult.com/services/devsecops-compliance.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/kubernetes-consulting.html</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://nycconsult.com/services/cloud-finops.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/cybersecurity-assessment.html</loc>
@@ -34,11 +34,11 @@
   </url>
   <url>
     <loc>https://nycconsult.com/services/high-availability-disaster-recovery.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/small-business.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/security-resilience-cost.html</loc>
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://nycconsult.com/services/cloud-ai-cost-review.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/cloud-security-landing-zone-review.html</loc>
@@ -54,11 +54,11 @@
   </url>
   <url>
     <loc>https://nycconsult.com/services/ai-production-readiness-review.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/fractional-cloud-architect.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/small-business-digital-commerce.html</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://nycconsult.com/services/security.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/services/resilience.html</loc>
@@ -154,7 +154,7 @@
   </url>
   <url>
     <loc>https://nycconsult.com/services/index.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/industries/index.html</loc>
@@ -166,7 +166,7 @@
   </url>
   <url>
     <loc>https://nycconsult.com/industries/healthcare-life-sciences.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://nycconsult.com/industries/legal-professional-services.html</loc>
@@ -235,5 +235,17 @@
   <url>
     <loc>https://nycconsult.com/insights/index.html</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://nycconsult.com/services/aws-consulting.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://nycconsult.com/services/terraform-consulting.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://nycconsult.com/services/small-business-website-design.html</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
