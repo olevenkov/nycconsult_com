@@ -142,6 +142,17 @@ def main():
             if result[0] != 200:
                 errors.append(f"Broken link {url} ({result[0]}) on {', '.join(sorted(links[url]))}")
 
+    # Directory links must resolve to the same URL used in the sitemap.
+    routes = [(f"/{section}/", f"/{section}/index.html") for section in
+              ("insights", "services", "industries", "experience", "approach", "engagement")]
+    routes += [("/index.html", "/"), ("/services/cloud-migration.html?src=test&src=two",
+                                      "/services/cloud-migration.html?src=test&src=two")]
+    for host in (ORIGIN, "https://www.nycconsult.com"):
+        for path, expected in routes:
+            status, final, _, _ = fetch(host + path)
+            if status != 200 or final != ORIGIN + expected:
+                errors.append(f"Route {host}{path} returned {status} at {final}")
+
     report = [f"## Live site audit: {len(results)} pages, {len(errors)} errors, {len(warnings)} warnings"]
     report += [f"- ERROR: {e}" for e in sorted(errors)] + [f"- Warning: {w}" for w in sorted(warnings)]
     text = "\n".join(report)
